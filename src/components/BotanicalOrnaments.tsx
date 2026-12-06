@@ -1,4 +1,6 @@
 import React from 'react';
+import { AXIS_METADATA, AXIS_ORDER } from '../data/questions';
+import type { BigFiveVector } from '../types/personality';
 
 export const BotanicalDivider: React.FC<{ className?: string }> = ({ className }) => (
   <div
@@ -67,3 +69,120 @@ export const CornerFiligree: React.FC = () => (
     ))}
   </>
 );
+
+interface BigFiveRadarProps {
+  vector: BigFiveVector;
+  accentColor: string;
+}
+
+/**
+ * Botanical Pentagon Radar Chart visualizing the 5 Big Five dimensions.
+ */
+export const BigFiveRadarChart: React.FC<BigFiveRadarProps> = ({ vector, accentColor }) => {
+  const cx = 160;
+  const cy = 154;
+  const maxR = 96;
+
+  const getPoint = (index: number, ratio: number) => {
+    const angle = (-90 + index * 72) * (Math.PI / 180);
+    return {
+      x: cx + Math.cos(angle) * maxR * ratio,
+      y: cy + Math.sin(angle) * maxR * ratio,
+    };
+  };
+
+  const rings = [0.25, 0.5, 0.75, 1];
+  const dataPoints = AXIS_ORDER.map((axis, idx) => getPoint(idx, vector[axis] / 100));
+  const polygonStr = dataPoints.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+
+  return (
+    <svg
+      role="img"
+      aria-label={`5軸ビッグファイブチャート：開放性${vector.O}%、誠実性${vector.C}%、外向性${vector.E}%、協調性${vector.A}%、繊細さ${vector.N}%`}
+      viewBox="0 0 320 300"
+      style={{ width: '100%', maxWidth: 310, height: 'auto', margin: '0 auto', display: 'block' }}
+    >
+      {/* Concentric pentagon guides */}
+      {rings.map((r) => {
+        const pts = AXIS_ORDER.map((_, idx) => getPoint(idx, r))
+          .map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`)
+          .join(' ');
+        return (
+          <polygon
+            key={r}
+            points={pts}
+            fill={r === 1 ? 'rgba(246, 239, 226, 0.55)' : 'none'}
+            stroke="rgba(176, 136, 67, 0.32)"
+            strokeWidth={r === 1 ? 1.4 : 1}
+          />
+        );
+      })}
+
+      {/* Radial spokes */}
+      {AXIS_ORDER.map((axis, idx) => {
+        const end = getPoint(idx, 1);
+        return (
+          <line
+            key={axis}
+            x1={cx}
+            y1={cy}
+            x2={end.x}
+            y2={end.y}
+            stroke="rgba(176, 136, 67, 0.28)"
+            strokeWidth="1"
+          />
+        );
+      })}
+
+      {/* User 5D profile polygon */}
+      <polygon
+        points={polygonStr}
+        fill={accentColor}
+        fillOpacity="0.22"
+        stroke={accentColor}
+        strokeWidth="2.4"
+        strokeLinejoin="round"
+      />
+
+      {/* Vertices & labels */}
+      {AXIS_ORDER.map((axis, idx) => {
+        const pt = dataPoints[idx];
+        const lbl = getPoint(idx, 1.24);
+        const meta = AXIS_METADATA[axis];
+        return (
+          <g key={axis}>
+            <circle cx={pt.x} cy={pt.y} r="4.8" fill="#FFFDF8" stroke={accentColor} strokeWidth="2.5" />
+            <text
+              x={lbl.x}
+              y={lbl.y - 4}
+              textAnchor="middle"
+              dominantBaseline="middle"
+              style={{
+                fontSize: '12px',
+                fontWeight: 700,
+                fill: '#232B24',
+                fontFamily: 'var(--font-sans)',
+              }}
+            >
+              {meta.shortName}
+            </text>
+            <text
+              x={lbl.x}
+              y={lbl.y + 11}
+              textAnchor="middle"
+              dominantBaseline="middle"
+              style={{
+                fontSize: '11px',
+                fontWeight: 700,
+                fill: accentColor,
+                fontFamily: 'var(--font-serif-en)',
+              }}
+            >
+              {vector[axis]}%
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+};

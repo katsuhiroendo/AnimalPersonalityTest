@@ -1,12 +1,13 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import {
   ArrowLeftRight,
   Copy,
   ImageDown,
   Link2,
+  Shuffle,
   Sparkles,
 } from 'lucide-react';
-import { ANIMAL_BY_ID, ANIMALS } from '../data/animals';
+import { ANIMAL_BY_ID, ANIMALS, REALM_ORDER, REALMS } from '../data/animals';
 import { calculateCompatibility } from '../engine/compatibility';
 import type { AnimalId, CompatibilityReport } from '../types/personality';
 import { BotanicalDivider, CornerFiligree } from './BotanicalOrnaments';
@@ -30,21 +31,37 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
   onCopyInviteLink,
   onInspectAnimal,
 }) => {
-  const animalA = ANIMAL_BY_ID[animalAId];
-  const animalB = ANIMAL_BY_ID[animalBId];
-  const report = calculateCompatibility(animalA, animalB);
+  const animalA = ANIMAL_BY_ID[animalAId] ?? ANIMALS[0];
+  const animalB = ANIMAL_BY_ID[animalBId] ?? ANIMALS[1];
+  const report = useMemo(() => calculateCompatibility(animalA, animalB), [animalA, animalB]);
+
+  const groupedByRealm = useMemo(
+    () =>
+      REALM_ORDER.map((realmId) => ({
+        realm: REALMS[realmId],
+        items: ANIMALS.filter((a) => a.realm === realmId),
+      })),
+    [],
+  );
+
+  const handleRandomPair = () => {
+    const idxA = Math.floor(Math.random() * ANIMALS.length);
+    let idxB = Math.floor(Math.random() * ANIMALS.length);
+    if (idxB === idxA) idxB = (idxA + 1) % ANIMALS.length;
+    onChangePair(ANIMALS[idxA].id, ANIMALS[idxB].id);
+  };
 
   return (
     <div>
       <header style={{ textAlign: 'center', marginBottom: 22 }}>
         <p className="cover-kicker" lang="en">
-          Conservatory of Harmony · 256 Pairings
+          Conservatory of Harmony · 9,801 Pairings
         </p>
         <h1 className="section-title" style={{ fontSize: 'clamp(1.6rem, 3.6vw, 2.25rem)' }}>
           ふたりの標本・相性診断
         </h1>
-        <p style={{ color: 'var(--ink-secondary)', margin: '8px auto 0', maxWidth: 560, fontSize: '0.94rem' }}>
-          2つの動物タイプを選ぶと、4つの心理軸の響き合いと仲を深めるヒントを紐解きます。
+        <p style={{ color: 'var(--ink-secondary)', margin: '8px auto 0', maxWidth: 580, fontSize: '0.94rem' }}>
+          全99種の標本から2頭を選ぶと、5次元ビッグファイブの共鳴スコアと仲を深める秘訣を紐解きます。
         </p>
       </header>
 
@@ -56,26 +73,41 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
           <select
             id="picker-animal-a"
             className="botanical-select"
-            value={animalAId}
-            onChange={(e) => onChangePair(e.target.value as AnimalId, animalBId)}
+            value={animalA.id}
+            onChange={(e) => onChangePair(e.target.value as AnimalId, animalB.id)}
           >
-            {ANIMALS.map((a) => (
-              <option key={a.id} value={a.id}>
-                {a.name}（{a.code}・{a.epithet}）
-              </option>
+            {groupedByRealm.map(({ realm, items }) => (
+              <optgroup key={realm.id} label={`${realm.name}（${items.length}種）`}>
+                {items.map((a) => (
+                  <option key={a.id} value={a.id}>
+                    {a.plateNumber.replace('Plate ', '')} {a.name}（{a.epithet}）
+                  </option>
+                ))}
+              </optgroup>
             ))}
           </select>
         </div>
 
-        <button
-          type="button"
-          className="btn-secondary"
-          onClick={() => onChangePair(animalBId, animalAId)}
-          aria-label="左右の動物を入れ替える"
-          style={{ alignSelf: 'end', minInlineSize: 48, padding: '10px 14px' }}
-        >
-          <ArrowLeftRight size={18} aria-hidden="true" />
-        </button>
+        <div style={{ display: 'flex', gap: 8, alignSelf: 'end', justifyContent: 'center' }}>
+          <button
+            type="button"
+            className="btn-secondary"
+            onClick={() => onChangePair(animalB.id, animalA.id)}
+            aria-label="左右の動物を入れ替える"
+            style={{ minInlineSize: 48, padding: '10px 14px' }}
+          >
+            <ArrowLeftRight size={18} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className="btn-secondary"
+            onClick={handleRandomPair}
+            aria-label="99種からランダムな組み合わせを試す"
+            style={{ minInlineSize: 48, padding: '10px 14px' }}
+          >
+            <Shuffle size={17} aria-hidden="true" />
+          </button>
+        </div>
 
         <div className="animal-picker-box">
           <label htmlFor="picker-animal-b" className="picker-label">
@@ -84,13 +116,17 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
           <select
             id="picker-animal-b"
             className="botanical-select"
-            value={animalBId}
-            onChange={(e) => onChangePair(animalAId, e.target.value as AnimalId)}
+            value={animalB.id}
+            onChange={(e) => onChangePair(animalA.id, e.target.value as AnimalId)}
           >
-            {ANIMALS.map((a) => (
-              <option key={a.id} value={a.id}>
-                {a.name}（{a.code}・{a.epithet}）
-              </option>
+            {groupedByRealm.map(({ realm, items }) => (
+              <optgroup key={realm.id} label={`${realm.name}（${items.length}種）`}>
+                {items.map((a) => (
+                  <option key={a.id} value={a.id}>
+                    {a.plateNumber.replace('Plate ', '')} {a.name}（{a.epithet}）
+                  </option>
+                ))}
+              </optgroup>
             ))}
           </select>
         </div>
@@ -121,7 +157,7 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
                 {animalA.name}
               </div>
               <div style={{ fontSize: '0.82rem', color: animalA.accentColor, fontWeight: 600 }}>
-                <span lang="en">{animalA.code}</span> · {animalA.epithet}
+                <span lang="en">{animalA.plateNumber}</span> · {animalA.epithet}
               </div>
             </button>
           </div>
@@ -152,7 +188,7 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
                 {animalB.name}
               </div>
               <div style={{ fontSize: '0.82rem', color: animalB.accentColor, fontWeight: 600 }}>
-                <span lang="en">{animalB.code}</span> · {animalB.epithet}
+                <span lang="en">{animalB.plateNumber}</span> · {animalB.epithet}
               </div>
             </button>
           </div>
@@ -228,7 +264,7 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
 
         <section className="specimen-card dossier-panel is-full" aria-labelledby="synergy-axes-heading">
           <h2 id="synergy-axes-heading" className="panel-heading">
-            <span>4つの心理軸から見た響き合い</span>
+            <span>5つの心理軸から見た響き合い</span>
           </h2>
 
           <div className="synergy-grid">
@@ -246,7 +282,7 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
                     }}
                   >
                     <strong style={{ fontSize: '0.9rem', color: 'var(--ink-primary)' }}>
-                      {syn.axisTitle}（<span lang="en">{syn.animalACode} × {syn.animalBCode}</span>）
+                      {syn.axisTitle}（<span lang="en">{syn.scoreA}% × {syn.scoreB}%</span>）
                     </strong>
                     <span
                       style={{

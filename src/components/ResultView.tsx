@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import {
   Briefcase,
   Compass,
@@ -11,10 +11,11 @@ import {
   Sparkles,
   Sun,
 } from 'lucide-react';
-import { ANIMAL_BY_ID, HOUSES } from '../data/animals';
+import { REALMS } from '../data/animals';
 import { AXIS_METADATA, AXIS_ORDER } from '../data/questions';
+import { getTopCompatibleAnimals } from '../engine/compatibility';
 import type { AnimalId, DiagnosisResult } from '../types/personality';
-import { BotanicalDivider, CornerFiligree } from './BotanicalOrnaments';
+import { BigFiveRadarChart, BotanicalDivider, CornerFiligree } from './BotanicalOrnaments';
 
 interface ResultViewProps {
   result: DiagnosisResult;
@@ -22,6 +23,7 @@ interface ResultViewProps {
   onOpenShareModal: () => void;
   onCopyInviteLink: (animalId: AnimalId) => void;
   onOpenCompatibilityWith: (partnerId: AnimalId) => void;
+  onSelectSpecimen: (animalId: AnimalId) => void;
   onRetakeQuiz: () => void;
 }
 
@@ -31,16 +33,13 @@ export const ResultView: React.FC<ResultViewProps> = ({
   onOpenShareModal,
   onCopyInviteLink,
   onOpenCompatibilityWith,
+  onSelectSpecimen,
   onRetakeQuiz,
 }) => {
-  const { animal, axes } = result;
-  const house = HOUSES[animal.house];
+  const { animal, axes, vector, matchPercent, closeMatches } = result;
+  const realm = REALMS[animal.realm];
 
-  const companions: Array<{ id: AnimalId; roleLabel: string }> = [
-    { id: animal.bestMatches[0], roleLabel: '黄金の相性 ①' },
-    { id: animal.bestMatches[1], roleLabel: '黄金の相性 ②' },
-    { id: animal.intriguingMatch, roleLabel: '心ほどける理解者' },
-  ];
+  const topCompanions = useMemo(() => getTopCompatibleAnimals(animal, 3), [animal]);
 
   return (
     <div>
@@ -56,7 +55,7 @@ export const ResultView: React.FC<ResultViewProps> = ({
         <figure className="specimen-plate-frame" style={{ margin: 0 }}>
           <img
             src={animal.imagePath}
-            alt={`${animal.name}（${animal.epithet}）のボタニカル水彩標本イラスト`}
+            alt={`${animal.name}（${animal.epithet}）のボタニカル標本イラスト`}
             className="specimen-plate-img"
             width={360}
             height={360}
@@ -64,7 +63,7 @@ export const ResultView: React.FC<ResultViewProps> = ({
           />
           <figcaption className="specimen-plate-caption">
             <span lang="en" style={{ fontStyle: 'italic', color: animal.accentColor, fontWeight: 600 }}>
-              {animal.plateNumber}
+              {animal.plateNumber} / 99
             </span>
             <span lang="la" style={{ fontStyle: 'italic' }}>
               {animal.latinName}
@@ -74,11 +73,11 @@ export const ResultView: React.FC<ResultViewProps> = ({
 
         <div>
           <div className="result-code-row">
-            <span className="code-badge" style={{ backgroundColor: animal.accentColor }} lang="en">
-              {animal.code}
+            <span className="code-badge" style={{ backgroundColor: animal.accentColor }}>
+              共鳴度 {matchPercent}%
             </span>
             <span className="house-badge">
-              {house.name}（<span lang="en">{house.englishName}</span>）
+              {realm.name}（<span lang="en">{realm.englishName}</span>）
             </span>
             {!isFromQuiz && (
               <span className="house-badge" style={{ color: 'var(--accent-gold)' }}>
@@ -135,7 +134,7 @@ export const ResultView: React.FC<ResultViewProps> = ({
             <button
               type="button"
               className="btn-secondary"
-              onClick={() => onOpenCompatibilityWith(animal.bestMatches[0])}
+              onClick={() => onOpenCompatibilityWith(topCompanions[0].animal.id)}
             >
               <HeartHandshake size={17} aria-hidden="true" />
               <span>相性診断をみる</span>
@@ -150,62 +149,109 @@ export const ResultView: React.FC<ResultViewProps> = ({
       </section>
 
       <div className="dossier-grid">
-        {/* 4-Axis Personality Spectrum */}
+        {/* 5-Axis Big Five Spectrum + Botanical Radar */}
         <section className="specimen-card dossier-panel is-full" aria-labelledby="axes-heading">
           <h2 id="axes-heading" className="panel-heading">
             <Compass size={20} style={{ color: animal.accentColor }} aria-hidden="true" />
-            <span>4つの心理軸バランス</span>
+            <span>5つの心理軸バランス（ビッグファイブ）</span>
           </h2>
 
-          <div className="axes-list">
-            {AXIS_ORDER.map((axisId) => {
-              const meta = AXIS_METADATA[axisId];
-              const score = axes[axisId];
-              const isLeftDom = score.leftPercent >= 50;
-              // Marker position: left pole (100% left) => 0% x; right pole (100% right) => 100% x
-              const markerPercent = 100 - score.leftPercent;
-              const barStart = Math.min(50, markerPercent);
-              const barWidth = Math.max(2, Math.abs(markerPercent - 50));
+          <div className="radar-and-bars-grid">
+            <div className="radar-box">
+              <BigFiveRadarChart vector={vector} accentColor={animal.accentColor} />
+            </div>
 
-              return (
-                <div key={axisId}>
-                  <div className="axis-row-head">
-                    <span className="axis-row-title">{meta.title}</span>
-                    <span className="axis-row-dominant" style={{ color: animal.accentColor }}>
-                      {score.dominantLabel}（{score.dominantCode}） {score.strengthPercent}%
-                    </span>
+            <div className="axes-list">
+              {AXIS_ORDER.map((axisId) => {
+                const meta = AXIS_METADATA[axisId];
+                const axisScore = axes[axisId];
+                const pct = axisScore.score;
+
+                return (
+                  <div key={axisId}>
+                    <div className="axis-row-head">
+                      <span className="axis-row-title">{meta.title}</span>
+                      <span className="axis-row-dominant" style={{ color: animal.accentColor }}>
+                        {axisScore.dominantLabel} · {pct}%
+                      </span>
+                    </div>
+
+                    <div className="axis-poles">
+                      <span style={{ fontWeight: !axisScore.isHigh ? 700 : 400 }}>
+                        {meta.lowPoetic}（{meta.lowLabel}）
+                      </span>
+                      <span style={{ fontWeight: axisScore.isHigh ? 700 : 400 }}>
+                        {meta.highPoetic}（{meta.highLabel}）
+                      </span>
+                    </div>
+
+                    <div className="axis-bar-track" aria-hidden="true">
+                      <div className="axis-bar-center-tick" />
+                      <div
+                        className="axis-bar-fill"
+                        style={{
+                          left: '0%',
+                          width: `${pct}%`,
+                          backgroundColor: animal.accentColor,
+                          opacity: 0.85,
+                        }}
+                      />
+                      <div
+                        className="axis-bar-dot"
+                        style={{
+                          left: `${pct}%`,
+                          borderColor: animal.accentColor,
+                        }}
+                      />
+                    </div>
                   </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
 
-                  <div className="axis-poles">
-                    <span style={{ fontWeight: isLeftDom ? 700 : 400, color: isLeftDom ? 'var(--ink-primary)' : undefined }}>
-                      {meta.leftLabel}・{meta.leftPoetic} ({score.leftPercent}%)
-                    </span>
-                    <span style={{ fontWeight: !isLeftDom ? 700 : 400, color: !isLeftDom ? 'var(--ink-primary)' : undefined }}>
-                      ({score.rightPercent}%) {meta.rightPoetic}・{meta.rightLabel}
-                    </span>
+        {/* Close Kindred Specimens (#2 & #3) */}
+        <section className="specimen-card dossier-panel is-full" aria-labelledby="close-matches-heading">
+          <h2 id="close-matches-heading" className="panel-heading">
+            <Sparkles size={20} style={{ color: 'var(--accent-gold)' }} aria-hidden="true" />
+            <span>あなたに共鳴する近い標本（全99種中 第2位・第3位）</span>
+          </h2>
+          <p className="panel-body" style={{ marginBottom: 14, fontSize: '0.88rem' }}>
+            5次元ベクトル空間であなたの気質に次いで距離が近かった森の標本です。タップするとその動物の詳細も閲覧できます。
+          </p>
+          <div className="close-matches-grid">
+            {closeMatches.map((item, idx) => (
+              <button
+                key={item.animal.id}
+                type="button"
+                className="companion-btn"
+                onClick={() => onSelectSpecimen(item.animal.id)}
+              >
+                <img
+                  src={item.animal.imagePath}
+                  alt={`${item.animal.name}の標本イラスト`}
+                  className="companion-thumb"
+                  loading="lazy"
+                  width={68}
+                  height={68}
+                />
+                <div>
+                  <div style={{ fontSize: '0.76rem', fontWeight: 700, color: item.animal.accentColor }}>
+                    第{idx + 2}候補 · 共鳴度 {item.matchPercent}% · {item.animal.plateNumber}
                   </div>
-
-                  <div className="axis-bar-track" aria-hidden="true">
-                    <div className="axis-bar-center-tick" />
-                    <div
-                      className="axis-bar-fill"
-                      style={{
-                        left: `${barStart}%`,
-                        width: `${barWidth}%`,
-                        backgroundColor: animal.accentColor,
-                      }}
-                    />
-                    <div
-                      className="axis-bar-dot"
-                      style={{
-                        left: `${markerPercent}%`,
-                        borderColor: animal.accentColor,
-                      }}
-                    />
+                  <div
+                    className="font-serif-jp"
+                    style={{ fontSize: '1.08rem', fontWeight: 700, color: 'var(--ink-primary)' }}
+                  >
+                    {item.animal.name}
+                  </div>
+                  <div style={{ fontSize: '0.8rem', color: 'var(--ink-secondary)' }}>
+                    {item.animal.epithet}（{REALMS[item.animal.realm].name}）
                   </div>
                 </div>
-              );
-            })}
+              </button>
+            ))}
           </div>
         </section>
 
@@ -305,54 +351,51 @@ export const ResultView: React.FC<ResultViewProps> = ({
           <p className="panel-body">{animal.workStyle}</p>
         </section>
 
-        {/* Recommended Companions */}
+        {/* Top Compatible Companions out of 99 */}
         <section className="specimen-card dossier-panel is-full" aria-labelledby="companions-heading">
           <h2 id="companions-heading" className="panel-heading">
             <HeartHandshake size={20} style={{ color: animal.accentColor }} aria-hidden="true" />
-            <span>響き合う森の仲間たち（タップで相性診断へ）</span>
+            <span>全99種の中で特に響き合う仲間（タップで相性診断へ）</span>
           </h2>
 
           <div className="companion-cards">
-            {companions.map(({ id, roleLabel }) => {
-              const partner = ANIMAL_BY_ID[id];
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  className="companion-btn"
-                  onClick={() => onOpenCompatibilityWith(id)}
-                >
-                  <img
-                    src={partner.imagePath}
-                    alt={`${partner.name}の標本イラスト`}
-                    className="companion-thumb"
-                    loading="lazy"
-                    width={62}
-                    height={62}
-                  />
-                  <div>
-                    <div
-                      style={{
-                        fontSize: '0.75rem',
-                        fontWeight: 700,
-                        color: partner.accentColor,
-                      }}
-                    >
-                      {roleLabel} · <span lang="en">{partner.code}</span>
-                    </div>
-                    <div
-                      className="font-serif-jp"
-                      style={{ fontSize: '1.04rem', fontWeight: 700, color: 'var(--ink-primary)' }}
-                    >
-                      {partner.name}
-                    </div>
-                    <div style={{ fontSize: '0.78rem', color: 'var(--ink-secondary)' }}>
-                      {partner.epithet}
-                    </div>
+            {topCompanions.map(({ animal: partner, score, rank }) => (
+              <button
+                key={partner.id}
+                type="button"
+                className="companion-btn"
+                onClick={() => onOpenCompatibilityWith(partner.id)}
+              >
+                <img
+                  src={partner.imagePath}
+                  alt={`${partner.name}の標本イラスト`}
+                  className="companion-thumb"
+                  loading="lazy"
+                  width={62}
+                  height={62}
+                />
+                <div>
+                  <div
+                    style={{
+                      fontSize: '0.75rem',
+                      fontWeight: 700,
+                      color: partner.accentColor,
+                    }}
+                  >
+                    相性 {score}% · {rank}
                   </div>
-                </button>
-              );
-            })}
+                  <div
+                    className="font-serif-jp"
+                    style={{ fontSize: '1.04rem', fontWeight: 700, color: 'var(--ink-primary)' }}
+                  >
+                    {partner.name}
+                  </div>
+                  <div style={{ fontSize: '0.78rem', color: 'var(--ink-secondary)' }}>
+                    {partner.epithet}
+                  </div>
+                </div>
+              </button>
+            ))}
           </div>
         </section>
       </div>

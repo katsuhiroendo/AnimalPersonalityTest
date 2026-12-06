@@ -119,7 +119,7 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
   const handleNativeShare = async () => {
     const shareTitle =
       mode === 'result' && result
-        ? `私は「${result.animal.name}（${result.code}）」でした｜森の標本室 ANIMA FLORA`
+        ? `私は99種の中の「${result.animal.name}（共鳴度${result.matchPercent}%）」でした｜森の標本室 ANIMA FLORA`
         : compatibility
           ? `${compatibility.animalA.name} × ${compatibility.animalB.name} の相性は ${compatibility.score}%！`
           : '森の標本室 ANIMA FLORA';

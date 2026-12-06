@@ -1,52 +1,22 @@
-export type AxisId = 'EI' | 'NS' | 'FT' | 'JP';
+export type AxisId = 'O' | 'C' | 'E' | 'A' | 'N';
 
-export type HouseId = 'nocturne' | 'poets' | 'guardians' | 'breeze';
+export type RealmId = 'forest' | 'meadow' | 'sky' | 'waters' | 'alpine' | 'mystic';
 
-export type MbtiCode =
-  | 'INTJ'
-  | 'INTP'
-  | 'ENTJ'
-  | 'ENTP'
-  | 'INFJ'
-  | 'INFP'
-  | 'ENFJ'
-  | 'ENFP'
-  | 'ISTJ'
-  | 'ISFJ'
-  | 'ESTJ'
-  | 'ESFJ'
-  | 'ISTP'
-  | 'ISFP'
-  | 'ESTP'
-  | 'ESFP';
+export type AnimalId = string;
 
-export type AnimalId =
-  | 'white-owl'
-  | 'red-fox'
-  | 'golden-eagle'
-  | 'raven'
-  | 'white-deer'
-  | 'snow-rabbit'
-  | 'golden-retriever'
-  | 'otter'
-  | 'brown-bear'
-  | 'hedgehog'
-  | 'lion'
-  | 'dolphin'
-  | 'black-panther'
-  | 'red-panda'
-  | 'cheetah'
-  | 'cockatoo';
+export type ArtKind = 'ai-watercolor' | 'illustrated-svg' | 'botanical-monograph';
+
+export type BigFiveVector = Record<AxisId, number>;
 
 export interface AxisMeta {
   id: AxisId;
+  shortName: string;
   title: string;
-  leftCode: 'E' | 'N' | 'F' | 'J';
-  rightCode: 'I' | 'S' | 'T' | 'P';
-  leftLabel: string;
-  rightLabel: string;
-  leftPoetic: string;
-  rightPoetic: string;
+  englishTitle: string;
+  highLabel: string;
+  lowLabel: string;
+  highPoetic: string;
+  lowPoetic: string;
   description: string;
 }
 
@@ -55,7 +25,7 @@ export interface Question {
   chapter: number;
   chapterTitle: string;
   axis: AxisId;
-  /** +1 means agreeing leans toward left pole (E, N, F, J); -1 leans toward right pole (I, S, T, P) */
+  /** +1 means agreeing increases the axis score (high pole); -1 is reverse-scored */
   polarity: 1 | -1;
   weight: number;
   scene: string;
@@ -67,20 +37,20 @@ export type AnswerValue = 2 | 1 | 0 | -1 | -2;
 
 export type AnswerMap = Record<number, AnswerValue>;
 
-export interface HouseInfo {
-  id: HouseId;
+export interface RealmInfo {
+  id: RealmId;
   chapterLabel: string;
   name: string;
   englishName: string;
   tagline: string;
   accent: string;
+  softTint: string;
 }
 
 export interface AnimalProfile {
   id: AnimalId;
   plateNumber: string;
-  code: MbtiCode;
-  house: HouseId;
+  realm: RealmId;
   name: string;
   englishName: string;
   latinName: string;
@@ -91,6 +61,7 @@ export interface AnimalProfile {
   accentColor: string;
   softTint: string;
   imagePath: string;
+  artKind: ArtKind;
   keywords: [string, string, string];
   summary: string;
   strengths: [string, string, string];
@@ -98,26 +69,32 @@ export interface AnimalProfile {
   loveStyle: string;
   workStyle: string;
   secretCharm: string;
-  bestMatches: [AnimalId, AnimalId];
-  intriguingMatch: AnimalId;
-  /** Default representative percentages (left pole E, N, F, J) when viewed directly from encyclopedia */
-  archetypeSpectrum: Record<AxisId, number>;
+  /** 5D Big Five ideal temperament vector (each 0..100) */
+  vector: BigFiveVector;
+  /** Short evocative botanical motif prompt for AI watercolor pipeline */
+  artPromptSubject: string;
 }
 
 export interface AxisScore {
   axis: AxisId;
-  /** Percentage toward left pole (E, N, F, J), clamped to 5..95 */
-  leftPercent: number;
-  /** Percentage toward right pole (I, S, T, P), equal to 100 - leftPercent */
-  rightPercent: number;
-  dominantCode: string;
+  /** Score from 5 to 95 */
+  score: number;
   dominantLabel: string;
-  strengthPercent: number;
+  dominantPoetic: string;
+  isHigh: boolean;
+}
+
+export interface MatchedSpecimen {
+  animal: AnimalProfile;
+  matchPercent: number;
+  distance: number;
 }
 
 export interface DiagnosisResult {
   animal: AnimalProfile;
-  code: MbtiCode;
+  matchPercent: number;
+  closeMatches: [MatchedSpecimen, MatchedSpecimen];
+  vector: BigFiveVector;
   axes: Record<AxisId, AxisScore>;
   completedAt?: string;
 }
@@ -132,8 +109,8 @@ export type CompatibilityRank =
 export interface AxisSynergy {
   axis: AxisId;
   axisTitle: string;
-  animalACode: string;
-  animalBCode: string;
+  scoreA: number;
+  scoreB: number;
   relation: 'resonance' | 'complement';
   headline: string;
   detail: string;

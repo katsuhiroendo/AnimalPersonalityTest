@@ -7,7 +7,7 @@ import {
   ImageDown,
   Sparkles,
 } from 'lucide-react';
-import { ANIMAL_BY_ID } from '../data/animals';
+import { ANIMAL_BY_ID, REALMS } from '../data/animals';
 import type { AnimalId, AnimalProfile } from '../types/personality';
 import { BotanicalDivider, CornerFiligree } from './BotanicalOrnaments';
 
@@ -20,7 +20,16 @@ interface LandingViewProps {
   onSelectSpecimen: (animalId: AnimalId) => void;
 }
 
-const FEATURED_IDS: AnimalId[] = ['white-owl', 'white-deer', 'hedgehog', 'red-panda'];
+const FEATURED_IDS: AnimalId[] = [
+  'white-owl',
+  'white-deer',
+  'red-fox',
+  'otter',
+  'snow-rabbit',
+  'red-panda',
+  'hedgehog',
+  'cheetah',
+];
 
 export const LandingView: React.FC<LandingViewProps> = ({
   invitedByAnimal,
@@ -56,7 +65,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
         )}
 
         <p className="cover-kicker" lang="en">
-          Botanical Personality Atlas · 16 Archetypes
+          Botanical Personality Atlas · 99 Species · 5D Big Five
         </p>
         <h1 id="cover-heading" className="cover-title">
           森の標本室
@@ -77,8 +86,8 @@ export const LandingView: React.FC<LandingViewProps> = ({
         </h1>
 
         <p className="cover-subtitle">
-          24のささやかな情景に答えていくと、あなたの内面に静かに宿る森の動物が
-          水彩の標本プレートとなって浮かび上がります。
+          30の情景からあなたの5つの気質（ビッグファイブ）を精密に描き出し、
+          6つの生息域に息づく<strong>全99種の動物標本</strong>の中から最も共鳴する一頭を導き出します。
         </p>
 
         <div className="cover-emblem-wrap">
@@ -130,11 +139,11 @@ export const LandingView: React.FC<LandingViewProps> = ({
         <div className="cover-meta-pills">
           <span className="meta-chip">
             <Clock size={14} aria-hidden="true" />
-            所要時間 約3分（全24問）
+            所要時間 約3〜4分（全30問）
           </span>
           <span className="meta-chip">
             <Sparkles size={14} aria-hidden="true" />
-            4つの心理軸 × 全16種の動物標本
+            5次元ベクトル最近傍 × 全99種
           </span>
           <span className="meta-chip">
             <ImageDown size={14} aria-hidden="true" />
@@ -148,9 +157,9 @@ export const LandingView: React.FC<LandingViewProps> = ({
           <div className="pillar-icon" aria-hidden="true">
             <Sparkles size={20} />
           </div>
-          <h3>4軸×16種の本格気質分析</h3>
+          <h3>5次元ビッグファイブ × 99種</h3>
           <p>
-            外向/内向・直観/現実・共感/論理・計画/柔軟の4つの軸から、あなたの強み・恋愛傾向・仕事スタイルを立体的に解き明かします。
+            開放性・誠実性・外向性・協調性・繊細さの5次元空間から最近傍マッチングを実行。第1標本に加え、あなたに近い第2・第3の標本も解き明かします。
           </p>
         </article>
 
@@ -160,7 +169,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
           </div>
           <h3>飾れるボタニカルSNSカード</h3>
           <p>
-            水彩イラストと4軸チャートを美しく組版した高精細PNGカードを即時生成。Instagramストーリー（9:16）やX（4:5）にそのまま共有できます。
+            標本イラスト・共鳴度％・5軸パラメータを組版した高精細PNGカードを即時生成。Instagramストーリー（9:16）やX（4:5）にそのまま共有できます。
           </p>
         </article>
 
@@ -168,9 +177,9 @@ export const LandingView: React.FC<LandingViewProps> = ({
           <div className="pillar-icon" aria-hidden="true">
             <HeartHandshake size={20} />
           </div>
-          <h3>256通りの「ふたりの相性」</h3>
+          <h3>9,801通りの「ふたりの相性」</h3>
           <p>
-            友達・恋人・推しの動物と並べて共鳴スコアや補い合うポイントを解析。招待URLを送れば、相手の診断完了と同時に相性レポートが開きます。
+            99種×99種の組み合わせから共鳴スコアと5軸の支え合いを解析。招待URLを送れば、友達の診断完了と同時にふたりの相性レポートが開きます。
           </p>
         </article>
       </section>
@@ -179,15 +188,15 @@ export const LandingView: React.FC<LandingViewProps> = ({
         <div className="section-heading-row">
           <div>
             <p className="section-kicker" lang="en">
-              Selected Specimens
+              Selected Watercolor Specimens
             </p>
             <h2 id="preview-heading" className="section-title">
-              標本室に収められた動物たち
+              標本室に収められた動物たち（全99種）
             </h2>
           </div>
           <button type="button" className="btn-secondary" onClick={onOpenEncyclopedia}>
             <BookOpen size={16} aria-hidden="true" />
-            <span>全16種の図鑑をみる</span>
+            <span>全99種の標本図鑑をみる</span>
           </button>
         </div>
 
@@ -210,7 +219,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
                   height={220}
                 />
                 <span className="mini-specimen-plate" lang="en">
-                  {animal.plateNumber} · {animal.code}
+                  {animal.plateNumber} · {REALMS[animal.realm].name}
                 </span>
                 <span className="mini-specimen-name">{animal.name}</span>
                 <span className="mini-specimen-epithet">{animal.epithet}</span>
