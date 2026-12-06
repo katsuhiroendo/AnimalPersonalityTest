@@ -79,7 +79,7 @@
       "name": "エゾモモンガ",
       "englishName": "Dwarf Flying Squirrel",
       "realm": "forest",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/flying-squirrel.jpg",
       "subjectPrompt": "adorable tiny Japanese Flying Squirrel gliding gently amidst silver birch leaves and lily-of-the-valley blooms"
     },
@@ -89,7 +89,7 @@
       "name": "ニホンリス",
       "englishName": "Japanese Squirrel",
       "realm": "forest",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/japanese-squirrel.jpg",
       "subjectPrompt": "lively Japanese Squirrel holding an acorn framed by walnut leaves and autumn forest nuts"
     },
@@ -99,7 +99,7 @@
       "name": "アライグマ",
       "englishName": "Raccoon",
       "realm": "forest",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/raccoon.jpg",
       "subjectPrompt": "clever Raccoon with bright mask markings washing berries framed by wild grape vines and fresh mint"
     },
@@ -109,7 +109,7 @@
       "name": "アナグマ",
       "englishName": "Eurasian Badger",
       "realm": "forest",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/badger.jpg",
       "subjectPrompt": "dignified striped Badger beside wild thyme sprigs, mossy roots, and forest chamomile"
     },
@@ -119,7 +119,7 @@
       "name": "オオヤマネコ",
       "englishName": "Eurasian Lynx",
       "realm": "forest",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/eurasian-lynx.jpg",
       "subjectPrompt": "regal Eurasian Lynx with tufted ears framed by dark mountain pine and deep blue gentian blossoms"
     },
@@ -129,7 +129,7 @@
       "name": "テン",
       "englishName": "Japanese Marten",
       "realm": "forest",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/marten.jpg",
       "subjectPrompt": "agile golden-coated Japanese Marten peering gracefully amidst yellow kerria flowers and fresh forest vines"
     },
@@ -139,7 +139,7 @@
       "name": "イノシシ",
       "englishName": "Wild Boar",
       "realm": "forest",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/wild-boar.jpg",
       "subjectPrompt": "spirited dignified Wild Boar framed by Japanese pepper leaves, oak twigs, and wild woodland blossoms"
     },
@@ -149,7 +149,7 @@
       "name": "ニホンカモシカ",
       "englishName": "Japanese Serow",
       "realm": "forest",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/serow.jpg",
       "subjectPrompt": "serene woolly Japanese Serow standing calmly amidst alpine rhododendron blossoms and soft stone moss"
     },
@@ -159,7 +159,7 @@
       "name": "ナマケモノ",
       "englishName": "Three-Toed Sloth",
       "realm": "forest",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/sloth.jpg",
       "subjectPrompt": "gentle smiling Three-Toed Sloth resting peacefully on a branch with delicate orchids and lush canopy leaves"
     },
@@ -169,7 +169,7 @@
       "name": "オカピ",
       "englishName": "Okapi",
       "realm": "forest",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/okapi.jpg",
       "subjectPrompt": "graceful Okapi with velvety chestnut coat and striped legs framed by forest ferns and rare white orchids"
     },
@@ -219,7 +219,7 @@
       "name": "キリン",
       "englishName": "Giraffe",
       "realm": "meadow",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/giraffe.jpg",
       "subjectPrompt": "graceful Giraffe in serene portrait framed by golden acacia blossoms and tall savanna grasses"
     },
@@ -229,7 +229,7 @@
       "name": "アフリカゾウ",
       "englishName": "African Elephant",
       "realm": "meadow",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/african-elephant.jpg",
       "subjectPrompt": "wise gentle African Elephant framed by cream baobab blossoms and warm savanna botanicals"
     },
@@ -239,7 +239,7 @@
       "name": "シマウマ",
       "englishName": "Plains Zebra",
       "realm": "meadow",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/zebra.jpg",
       "subjectPrompt": "striking Plains Zebra with fine ink stripes framed by white cosmos blossoms and silver meadow grass"
     },
@@ -249,7 +249,7 @@
       "name": "ミーアキャット",
       "englishName": "Meerkat",
       "realm": "meadow",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/meerkat.jpg",
       "subjectPrompt": "alert endearing Meerkat standing upright amidst desert sage sprigs and tiny golden wildflowers"
     },
@@ -259,7 +259,7 @@
       "name": "カピバラ",
       "englishName": "Capybara",
       "realm": "meadow",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/capybara.jpg",
       "subjectPrompt": "serene Capybara resting calmly beside golden yuzu citrus fruit, reeds, and meadow clover"
     },
@@ -269,7 +269,7 @@
       "name": "アルパカ",
       "englishName": "Alpaca",
       "realm": "meadow",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/alpaca.jpg",
       "subjectPrompt": "fluffy cream Alpaca with gentle expressive eyes framed by highland wildflowers and soft lavender"
     },
@@ -279,7 +279,7 @@
       "name": "白馬",
       "englishName": "White Thoroughbred",
       "realm": "meadow",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/white-horse.jpg",
       "subjectPrompt": "noble White Horse in graceful three-quarter portrait framed by white lilies and sage laurel leaves"
     },
@@ -289,7 +289,7 @@
       "name": "コアラ",
       "englishName": "Koala",
       "realm": "meadow",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/koala.jpg",
       "subjectPrompt": "gentle Koala hugging a silvery eucalyptus branch with delicate cream blossom buds"
     },
@@ -299,7 +299,7 @@
       "name": "カンガルー",
       "englishName": "Red Kangaroo",
       "realm": "meadow",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/kangaroo.jpg",
       "subjectPrompt": "athletic Red Kangaroo portrait framed by crimson eucalyptus blossoms and warm golden grass"
     },
@@ -309,7 +309,7 @@
       "name": "ウォンバット",
       "englishName": "Wombat",
       "realm": "meadow",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/wombat.jpg",
       "subjectPrompt": "plump charming Wombat nestled amidst golden wattle blossoms and soft meadow ferns"
     },
@@ -319,7 +319,7 @@
       "name": "フェネック",
       "englishName": "Fennec Fox",
       "realm": "meadow",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/fennec-fox.jpg",
       "subjectPrompt": "delicate Fennec Fox with large expressive ears framed by pale desert roses and golden starflowers"
     },
@@ -329,7 +329,7 @@
       "name": "プレーリードッグ",
       "englishName": "Prairie Dog",
       "realm": "meadow",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/prairie-dog.jpg",
       "subjectPrompt": "cheerful Prairie Dog framed by meadow daisies, clover blossoms, and sunlit grasses"
     },
@@ -339,7 +339,7 @@
       "name": "クオッカ",
       "englishName": "Quokka",
       "realm": "meadow",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/quokka.jpg",
       "subjectPrompt": "joyful smiling Quokka surrounded by tiny white island blossoms and fresh eucalyptus sprigs"
     },
@@ -349,7 +349,7 @@
       "name": "イヌワシ",
       "englishName": "Golden Eagle",
       "realm": "sky",
-      "artKind": "illustrated-svg",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/golden-eagle.jpg",
       "subjectPrompt": "noble commanding Golden Eagle with bronze-gold nape framed by golden laurel leaves and mountain cedar"
     },
@@ -359,7 +359,7 @@
       "name": "ワタリガラス",
       "englishName": "Raven",
       "realm": "sky",
-      "artKind": "illustrated-svg",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/raven.jpg",
       "subjectPrompt": "clever charismatic glossy Raven with iridescent plum-teal sheen framed by wild lavender and thistle"
     },
@@ -369,7 +369,7 @@
       "name": "コバタン",
       "englishName": "Sulphur-Crested Cockatoo",
       "realm": "sky",
-      "artKind": "illustrated-svg",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/cockatoo.jpg",
       "subjectPrompt": "joyful snowy-white Sulphur-Crested Cockatoo with radiant golden crest fanned amidst coral hibiscus blooms"
     },
@@ -379,7 +379,7 @@
       "name": "カワセミ",
       "englishName": "Common Kingfisher",
       "realm": "sky",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/kingfisher.jpg",
       "subjectPrompt": "jewel-bright turquoise and amber Common Kingfisher perched amidst blue forget-me-nots and willow sprigs"
     },
@@ -389,7 +389,7 @@
       "name": "白鳥",
       "englishName": "Mute Swan",
       "realm": "sky",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/mute-swan.jpg",
       "subjectPrompt": "graceful Mute Swan gliding peacefully framed by white water lilies and delicate weeping willow leaves"
     },
@@ -399,7 +399,7 @@
       "name": "フラミンゴ",
       "englishName": "Greater Flamingo",
       "realm": "sky",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/flamingo.jpg",
       "subjectPrompt": "elegant rose-pink Flamingo poised gracefully amidst pink lotus blossoms and golden marsh reeds"
     },
@@ -409,7 +409,7 @@
       "name": "タンチョウ",
       "englishName": "Red-Crowned Crane",
       "realm": "sky",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/red-crowned-crane.jpg",
       "subjectPrompt": "majestic white and ink-black Red-Crowned Crane with crimson crown framed by red plum blossoms and pine needles"
     },
@@ -419,7 +419,7 @@
       "name": "ハチドリ",
       "englishName": "Hummingbird",
       "realm": "sky",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/hummingbird.jpg",
       "subjectPrompt": "iridescent emerald-and-ruby Hummingbird hovering beside vibrant fuchsia blossoms and nectar buds"
     },
@@ -429,7 +429,7 @@
       "name": "コウテイペンギン",
       "englishName": "Emperor Penguin",
       "realm": "sky",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/emperor-penguin.jpg",
       "subjectPrompt": "dignified Emperor Penguin with golden cheek glow framed by frost ferns and delicate winter botanicals"
     },
@@ -439,7 +439,7 @@
       "name": "コマドリ",
       "englishName": "Japanese Robin",
       "realm": "sky",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/robin.jpg",
       "subjectPrompt": "sweet orange-breasted Robin perched on a wild rose branch with delicate mountain sakura petals"
     },
@@ -449,7 +449,7 @@
       "name": "ツバメ",
       "englishName": "Barn Swallow",
       "realm": "sky",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/barn-swallow.jpg",
       "subjectPrompt": "graceful navy-and-russet Barn Swallow in flight framed by fresh willow shoots and white clover blossoms"
     },
@@ -459,7 +459,7 @@
       "name": "クジャク",
       "englishName": "Indian Peafowl",
       "realm": "sky",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/peacock.jpg",
       "subjectPrompt": "magnificent emerald-and-sapphire Peacock displaying ornate feathers framed by rich botanical dahlias"
     },
@@ -469,7 +469,7 @@
       "name": "オオハシ",
       "englishName": "Toco Toucan",
       "realm": "sky",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/toucan.jpg",
       "subjectPrompt": "vibrant Toco Toucan with sunlit orange bill perched amidst tropical foliage and bird-of-paradise flowers"
     },
@@ -479,7 +479,7 @@
       "name": "シマエナガ",
       "englishName": "Long-Tailed Tit",
       "realm": "sky",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/long-tailed-tit.jpg",
       "subjectPrompt": "fluffy round snowy-white Shima-Enaga bird perched on a frosted branch with bright red rowan berries"
     },
@@ -489,7 +489,7 @@
       "name": "ミサゴ",
       "englishName": "Osprey",
       "realm": "sky",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/osprey.jpg",
       "subjectPrompt": "sharp-eyed Osprey poised calmly above coastal cliff grasses and white seaside chrysanthemums"
     },
@@ -499,7 +499,7 @@
       "name": "ハヤブサ",
       "englishName": "Peregrine Falcon",
       "realm": "sky",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/peregrine-falcon.jpg",
       "subjectPrompt": "sleek Peregrine Falcon in sharp profile framed by windswept mountain juniper and slate-blue blossoms"
     },
@@ -509,7 +509,7 @@
       "name": "アホウドリ",
       "englishName": "Albatross",
       "realm": "sky",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/albatross.jpg",
       "subjectPrompt": "majestic wide-winged Albatross gliding over soft ocean mist framed by sea lavender blossoms"
     },
@@ -529,7 +529,7 @@
       "name": "イルカ",
       "englishName": "Bottlenose Dolphin",
       "realm": "waters",
-      "artKind": "illustrated-svg",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/dolphin.jpg",
       "subjectPrompt": "graceful leaping Bottlenose Dolphin surrounded by soft blue hydrangea clusters and sea holly botanicals"
     },
@@ -539,7 +539,7 @@
       "name": "ザトウクジラ",
       "englishName": "Humpback Whale",
       "realm": "waters",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/humpback-whale.jpg",
       "subjectPrompt": "majestic Humpback Whale swimming serenely amidst delicate marine botanicals and antique gold stardust"
     },
@@ -549,7 +549,7 @@
       "name": "シャチ",
       "englishName": "Orca",
       "realm": "waters",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/orca.jpg",
       "subjectPrompt": "powerful sleek Orca curving gracefully amidst deep-sea ferns and silver-gold watercolor foam"
     },
@@ -559,7 +559,7 @@
       "name": "ゴマフアザラシ",
       "englishName": "Spotted Seal",
       "realm": "waters",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/harbor-seal.jpg",
       "subjectPrompt": "endearing Spotted Seal resting happily amidst pink coastal morning glories and seafoam washes"
     },
@@ -569,7 +569,7 @@
       "name": "ラッコ",
       "englishName": "Sea Otter",
       "realm": "waters",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/sea-otter.jpg",
       "subjectPrompt": "adorable Sea Otter floating on its back holding a small shell framed by coastal kelp and sea blossoms"
     },
@@ -579,7 +579,7 @@
       "name": "マナティー",
       "englishName": "Manatee",
       "realm": "waters",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/manatee.jpg",
       "subjectPrompt": "gentle Manatee drifting peacefully amidst sunlit freshwater reeds and floating white water lilies"
     },
@@ -589,7 +589,7 @@
       "name": "アオウミガメ",
       "englishName": "Green Sea Turtle",
       "realm": "waters",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/green-sea-turtle.jpg",
       "subjectPrompt": "serene Green Sea Turtle gliding calmly amidst botanical coral fans and emerald sea grasses"
     },
@@ -599,7 +599,7 @@
       "name": "メンダコ",
       "englishName": "Flapjack Octopus",
       "realm": "waters",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/flapjack-octopus.jpg",
       "subjectPrompt": "whimsical rosy-peach Flapjack Octopus floating delicately amidst pale deep-sea botanicals and gold motes"
     },
@@ -609,7 +609,7 @@
       "name": "ミズクラゲ",
       "englishName": "Moon Jellyfish",
       "realm": "waters",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/moon-jellyfish.jpg",
       "subjectPrompt": "ethereal translucent Moon Jellyfish glowing softly amidst silvery marine ribbons and crescent stardust"
     },
@@ -619,7 +619,7 @@
       "name": "カクレクマノミ",
       "englishName": "Clownfish",
       "realm": "waters",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/clownfish.jpg",
       "subjectPrompt": "bright orange-and-white Clownfish nestled playfully amidst soft pastel sea anemone tendrils"
     },
@@ -629,7 +629,7 @@
       "name": "マンタ",
       "englishName": "Manta Ray",
       "realm": "waters",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/manta-ray.jpg",
       "subjectPrompt": "graceful Manta Ray soaring effortlessly through sunlit turquoise water washes and botanical sea lilies"
     },
@@ -639,7 +639,7 @@
       "name": "タツノオトシゴ",
       "englishName": "Seahorse",
       "realm": "waters",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/seahorse.jpg",
       "subjectPrompt": "delicate golden Seahorse curling its tail around lace-like seagrass fronds and tiny pearl blossoms"
     },
@@ -649,7 +649,7 @@
       "name": "イッカク",
       "englishName": "Narwhal",
       "realm": "waters",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/narwhal.jpg",
       "subjectPrompt": "mystical Narwhal with spiraled ivory tusk swimming gently amidst silver frost stars and Arctic sea flora"
     },
@@ -659,7 +659,7 @@
       "name": "ベルーガ",
       "englishName": "Beluga Whale",
       "realm": "waters",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/beluga.jpg",
       "subjectPrompt": "smiling snowy-white Beluga Whale surrounded by pale frost blossoms and translucent turquoise watercolor waves"
     },
@@ -669,7 +669,7 @@
       "name": "ビーバー",
       "englishName": "Beaver",
       "realm": "waters",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/beaver.jpg",
       "subjectPrompt": "industrious warm-eyed Beaver beside birch twigs, river reeds, and woodland buttercups"
     },
@@ -679,7 +679,7 @@
       "name": "ユキヒョウ",
       "englishName": "Snow Leopard",
       "realm": "alpine",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/snow-leopard.jpg",
       "subjectPrompt": "graceful Snow Leopard with silver-spotted coat and pale blue-grey eyes framed by white edelweiss blossoms"
     },
@@ -689,7 +689,7 @@
       "name": "ホッキョクギツネ",
       "englishName": "Arctic Fox",
       "realm": "alpine",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/arctic-fox.jpg",
       "subjectPrompt": "fluffy snowy-white Arctic Fox curled gently amidst pale winter hepatica flowers and silver lichen"
     },
@@ -699,7 +699,7 @@
       "name": "ホッキョクグマ",
       "englishName": "Polar Bear",
       "realm": "alpine",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/polar-bear.jpg",
       "subjectPrompt": "majestic Polar Bear in serene portrait framed by pale golden Arctic poppies and frost crystals"
     },
@@ -709,7 +709,7 @@
       "name": "シンリンオオカミ",
       "englishName": "Timber Wolf",
       "realm": "alpine",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/timber-wolf.jpg",
       "subjectPrompt": "noble silver-grey Timber Wolf portrait framed by spruce boughs, white anemones, and a crescent moon"
     },
@@ -719,7 +719,7 @@
       "name": "トナカイ",
       "englishName": "Reindeer",
       "realm": "alpine",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/reindeer.jpg",
       "subjectPrompt": "noble Reindeer with velvet antlers framed by holly berries, mistletoe sprigs, and golden winter stars"
     },
@@ -729,7 +729,7 @@
       "name": "ホッキョクウサギ",
       "englishName": "Arctic Hare",
       "realm": "alpine",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/arctic-hare.jpg",
       "subjectPrompt": "pure-white Arctic Hare with black-tipped ears framed by nodding snowdrop flowers and silver frost moss"
     },
@@ -739,7 +739,7 @@
       "name": "ヤク",
       "englishName": "Alpine Yak",
       "realm": "alpine",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/yak.jpg",
       "subjectPrompt": "dignified shaggy Alpine Yak framed by deep indigo mountain gentians and golden highland grasses"
     },
@@ -749,7 +749,7 @@
       "name": "アルプスマーモット",
       "englishName": "Alpine Marmot",
       "realm": "alpine",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/alpine-marmot.jpg",
       "subjectPrompt": "charming Alpine Marmot resting on a sunlit mossy rock surrounded by alpine daisies and wild thyme"
     },
@@ -759,7 +759,7 @@
       "name": "シロイワヤギ",
       "englishName": "Mountain Goat",
       "realm": "alpine",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/mountain-goat.jpg",
       "subjectPrompt": "poised white Mountain Goat standing calmly on a mossy alpine ledge framed by pink rock bells and ferns"
     },
@@ -769,7 +769,7 @@
       "name": "ニホンザル",
       "englishName": "Japanese Macaque",
       "realm": "alpine",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/snow-monkey.jpg",
       "subjectPrompt": "expressive Japanese Snow Monkey warming peacefully beside red nandina berries and frosted pine needles"
     },
@@ -779,7 +779,7 @@
       "name": "オコジョ",
       "englishName": "Stoat (Ermine)",
       "realm": "alpine",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/ermine.jpg",
       "subjectPrompt": "spirited white winter Ermine peeking curiously amidst red lingonberries and frosted alpine twigs"
     },
@@ -789,7 +789,7 @@
       "name": "マヌルネコ",
       "englishName": "Pallas's Cat",
       "realm": "alpine",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/pallas-cat.jpg",
       "subjectPrompt": "fluffy expressive Pallas's Cat with round ears and golden eyes framed by dry highland grass and alpine blooms"
     },
@@ -799,7 +799,7 @@
       "name": "クズリ",
       "englishName": "Wolverine",
       "realm": "alpine",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/wolverine.jpg",
       "subjectPrompt": "fierce yet noble dark-furred Wolverine framed by Arctic bilberries and deep green taiga pine boughs"
     },
@@ -809,7 +809,7 @@
       "name": "ニシツノメドリ",
       "englishName": "Atlantic Puffin",
       "realm": "alpine",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/atlantic-puffin.jpg",
       "subjectPrompt": "charming Atlantic Puffin with colorful striped bill perched amidst pink sea thrift blossoms on mossy cliffs"
     },
@@ -819,7 +819,7 @@
       "name": "ジャコウウシ",
       "englishName": "Muskox",
       "realm": "alpine",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/muskox.jpg",
       "subjectPrompt": "steadfast long-haired Muskox framed by hardy Arctic willow catkins and soft golden tundra lichen"
     },
@@ -829,7 +829,7 @@
       "name": "ライチョウ",
       "englishName": "Rock Ptarmigan",
       "realm": "alpine",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/rock-ptarmigan.jpg",
       "subjectPrompt": "gentle white-and-speckled Rock Ptarmigan nestled amidst delicate alpine avens flowers and highland moss"
     },
@@ -839,7 +839,7 @@
       "name": "サーバル",
       "englishName": "Serval",
       "realm": "mystic",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/serval.jpg",
       "subjectPrompt": "slender graceful Serval with tall ears and golden spotted coat framed by wild meadow lilies"
     },
@@ -849,7 +849,7 @@
       "name": "ジャガー",
       "englishName": "Jaguar",
       "realm": "mystic",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/jaguar.jpg",
       "subjectPrompt": "powerful golden-rosette Jaguar peering through lush emerald foliage and exotic passionflower blossoms"
     },
@@ -859,7 +859,7 @@
       "name": "ウンピョウ",
       "englishName": "Clouded Leopard",
       "realm": "mystic",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/clouded-leopard.jpg",
       "subjectPrompt": "ethereal Clouded Leopard with cloud-patterned coat resting on a mossy branch with delicate white orchids"
     },
@@ -869,7 +869,7 @@
       "name": "ベンガルトラ",
       "englishName": "Bengal Tiger",
       "realm": "mystic",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/bengal-tiger.jpg",
       "subjectPrompt": "magnificent Bengal Tiger framed by golden bamboo stalks and fiery botanical dahlia blossoms"
     },
@@ -879,7 +879,7 @@
       "name": "ジャイアントパンダ",
       "englishName": "Giant Panda",
       "realm": "mystic",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/giant-panda.jpg",
       "subjectPrompt": "adorable Giant Panda sitting peacefully amidst fresh green bamboo shoots and white camellia blossoms"
     },
@@ -889,7 +889,7 @@
       "name": "センザンコウ",
       "englishName": "Pangolin",
       "realm": "mystic",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/pangolin.jpg",
       "subjectPrompt": "gentle scaled Pangolin curled gracefully beside pale evening primrose blossoms and woodland ferns"
     },
@@ -899,7 +899,7 @@
       "name": "マレーバク",
       "englishName": "Malayan Tapir",
       "realm": "mystic",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/malayan-tapir.jpg",
       "subjectPrompt": "serene black-and-white Malayan Tapir standing beside blooming moonflowers and misty forest ferns"
     },
@@ -909,7 +909,7 @@
       "name": "カメレオン",
       "englishName": "Chameleon",
       "realm": "mystic",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/chameleon.jpg",
       "subjectPrompt": "artistic jewel-toned Chameleon perched on a curving botanical vine with delicate orchids"
     },
@@ -919,7 +919,7 @@
       "name": "キンカジュー",
       "englishName": "Kinkajou",
       "realm": "mystic",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/kinkajou.jpg",
       "subjectPrompt": "adorable honey-golden Kinkajou perched amidst fragrant night-blooming jasmine blossoms"
     },
@@ -929,7 +929,7 @@
       "name": "ショウガラゴ",
       "englishName": "Bushbaby",
       "realm": "mystic",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/bushbaby.jpg",
       "subjectPrompt": "wide-eyed adorable Bushbaby clinging gently to a vine of white star jasmine under golden star motes"
     },
@@ -939,7 +939,7 @@
       "name": "オオコウモリ",
       "englishName": "Flying Fox",
       "realm": "mystic",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/fruit-bat.jpg",
       "subjectPrompt": "gentle expressive Fruit Bat with velvety wings framed by ripe figs and twilight orchid blossoms"
     },
@@ -949,7 +949,7 @@
       "name": "ツチブタ",
       "englishName": "Aardvark",
       "realm": "mystic",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/aardvark.jpg",
       "subjectPrompt": "unique gentle Aardvark framed by nocturnal meadow botanicals, roots, and tiny starflowers"
     },
@@ -959,7 +959,7 @@
       "name": "キーウィ",
       "englishName": "Kiwi",
       "realm": "mystic",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/kiwi.jpg",
       "subjectPrompt": "charming round Kiwi bird nestled amidst New Zealand silver fern fronds and pale manuka blossoms"
     },
@@ -969,7 +969,7 @@
       "name": "カモノハシ",
       "englishName": "Platypus",
       "realm": "mystic",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/platypus.jpg",
       "subjectPrompt": "whimsical Platypus swimming gently amidst riverside ferns, eucalyptus leaves, and golden ripples"
     },
@@ -979,7 +979,7 @@
       "name": "コモドドラゴン",
       "englishName": "Komodo Dragon",
       "realm": "mystic",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/komodo-dragon.jpg",
       "subjectPrompt": "dignified Komodo Dragon poised calmly amidst dry tropical palms and terracotta island blossoms"
     },
@@ -989,7 +989,7 @@
       "name": "アホロートル",
       "englishName": "Axolotl",
       "realm": "mystic",
-      "artKind": "botanical-monograph",
+      "artKind": "ai-watercolor",
       "targetFile": "public/assets/animals/axolotl.jpg",
       "subjectPrompt": "adorable pale-pink Axolotl with feathery gills smiling gently amidst pastel water plants and lotus buds"
     }
