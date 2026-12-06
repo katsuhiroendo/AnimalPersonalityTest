@@ -428,7 +428,6 @@ export const App: React.FC = () => {
             onOpenHistory={() => go('history')}
             onOpenCompatibility={handleOpenCompatibilityWith}
             onOpenEncyclopedia={() => go('encyclopedia')}
-            onSelectSpecimen={handleSelectSpecimen}
           />
         )}
 

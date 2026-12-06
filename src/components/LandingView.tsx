@@ -1,5 +1,4 @@
 import React from 'react';
-import { ANIMAL_BY_ID } from '../data/animals';
 import type { AnimalId, AnimalProfile } from '../types/personality';
 
 interface LandingViewProps {
@@ -10,10 +9,7 @@ interface LandingViewProps {
   onOpenHistory: () => void;
   onOpenCompatibility: (partnerId?: AnimalId) => void;
   onOpenEncyclopedia: () => void;
-  onSelectSpecimen: (animalId: AnimalId) => void;
 }
-
-const FEATURED_IDS: AnimalId[] = ['white-owl', 'red-fox', 'otter', 'snow-rabbit', 'red-panda', 'hedgehog'];
 
 export const LandingView: React.FC<LandingViewProps> = ({
   invitedByAnimal,
@@ -23,7 +19,6 @@ export const LandingView: React.FC<LandingViewProps> = ({
   onOpenHistory,
   onOpenCompatibility,
   onOpenEncyclopedia,
-  onSelectSpecimen,
 }) => (
   <section className="screen" aria-labelledby="intro-title">
     <div className="intro">
@@ -89,24 +84,5 @@ export const LandingView: React.FC<LandingViewProps> = ({
       </div>
     </div>
 
-    <div className="intro-gallery">
-      <p className="scene-layer">標本室に暮らす動物たち</p>
-      <div className="orbit">
-        {FEATURED_IDS.map((id, i) => {
-          const animal = ANIMAL_BY_ID[id];
-          return (
-            <button
-              key={id}
-              type="button"
-              style={{ animationDelay: `${0.4 + i * 0.08}s` }}
-              onClick={() => onSelectSpecimen(id)}
-            >
-              <img src={animal.imagePath} alt="" width={84} height={84} loading="lazy" />
-              <span>{animal.name}</span>
-            </button>
-          );
-        })}
-      </div>
-    </div>
   </section>
 );
