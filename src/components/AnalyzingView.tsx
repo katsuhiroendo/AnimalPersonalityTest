@@ -37,7 +37,7 @@ export const AnalyzingView: React.FC<AnalyzingViewProps> = ({ onFinished }) => {
       <div className="analyzing-ring" aria-hidden="true">
         <div className="analyzing-ring-outer" />
         <img
-          src="/assets/hero-emblem.jpg"
+          src="./assets/hero-emblem.jpg"
           alt=""
           className="analyzing-emblem"
           width={112}

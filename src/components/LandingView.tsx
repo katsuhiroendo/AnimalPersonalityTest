@@ -83,7 +83,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
 
         <div className="cover-emblem-wrap">
           <img
-            src="/assets/hero-emblem.jpg"
+            src="./assets/hero-emblem.jpg"
             alt="森の標本室 ANIMA FLORA のアンティーク羅針盤と草花の紋章"
             className="cover-emblem-img"
             width={300}

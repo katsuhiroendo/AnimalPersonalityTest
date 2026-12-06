@@ -53,7 +53,7 @@ export const ANIMALS: AnimalProfile[] = [
     habitat: '星明かりの針葉樹林',
     accentColor: '#3B5249',
     softTint: '#E9F0EC',
-    imagePath: '/assets/animals/white-owl.jpg',
+    imagePath: './assets/animals/white-owl.jpg',
     keywords: ['静かな洞察', '長期ビジョン', '揺るがぬ自立'],
     summary:
       '騒がしい場所から一歩引き、森全体の風向きを俯瞰できる白フクロウ。目先の流行に流されず、「本質は何か」「三年後にどうあるべきか」を静かに見据えます。一見クールに見えても、内側には美学と理想への熱い灯火を絶やさず、一度心に決めた目標は緻密な設計図どおりに成し遂げる底力を秘めています。',
@@ -89,7 +89,7 @@ export const ANIMALS: AnimalProfile[] = [
     habitat: '朝霧たなびく雑木林',
     accentColor: '#B85D3B',
     softTint: '#F7EAE3',
-    imagePath: '/assets/animals/red-fox.jpg',
+    imagePath: './assets/animals/red-fox.jpg',
     keywords: ['自在な知性', '本質への問い', '軽やかな独創'],
     summary:
       '澄んだ瞳で世界の仕組みを観察し続ける赤ギツネ。常識をそのまま受け入れるより、「本当にそうだろうか？」「別の角度から見たら？」と分解し、自分だけの理論を組み立てることに無上の喜びを覚えます。マイペースで掴みどころがないように見えて、興味の火がついた瞬間には誰も追いつけない集中力と独創性を放ちます。',
@@ -125,7 +125,7 @@ export const ANIMALS: AnimalProfile[] = [
     habitat: '風渡る高山と蒼天',
     accentColor: '#8C6239',
     softTint: '#F4EDE3',
-    imagePath: '/assets/animals/golden-eagle.svg',
+    imagePath: './assets/animals/golden-eagle.svg',
     keywords: ['圧倒的推進力', '大局の視座', '誠実な統率'],
     summary:
       '凛とした眼差しで大きなビジョンを掲げるイヌワシ。曖昧な停滞を好まず、「どうすれば理想を最短で形にできるか」を瞬時に見抜いて旗を立てます。厳しい言葉を口にすることもありますが、それは相手やチームの力を心から信じているからこそ。困難な局面ほど翼を広げ、周囲に頼もしさと突破口をもたらします。',
@@ -161,7 +161,7 @@ export const ANIMALS: AnimalProfile[] = [
     habitat: '光と雲が交差する丘陵',
     accentColor: '#5B4B7A',
     softTint: '#EFEBF6',
-    imagePath: '/assets/animals/raven.svg',
+    imagePath: './assets/animals/raven.svg',
     keywords: ['閃きの連鎖', '機知とユーモア', '枠を超える冒険'],
     summary:
       '輝く瞳でいつも面白い発見を探しているワタリガラス。異質なアイデア同士を掛け合わせて誰も思いつかない企画を生み出す天才肌です。議論や対話を通じて思考を磨くのが大好きで、そのウィットに富んだ言葉は周囲の視野を一気に広げてくれます。退屈を嫌い、未知の扉を見つけると真っ先に羽ばたいていきます。',
@@ -199,7 +199,7 @@ export const ANIMALS: AnimalProfile[] = [
     habitat: '朝露きらめく深い聖域の森',
     accentColor: '#4A6B6B',
     softTint: '#E9F1F1',
-    imagePath: '/assets/animals/white-deer.jpg',
+    imagePath: './assets/animals/white-deer.jpg',
     keywords: ['静謐な共感', '深い直観', '揺るぎない理想'],
     summary:
       '澄んだ空気を纏い、人の心の奥にある本当の願いをそっと感じ取る白ジカ。普段は穏やかで控えめですが、内側には「世界や大切な人をより良くしたい」という静かで強い信念が流れています。表面的な言葉よりも行間や気配を読み取り、相手自身も気づいていない可能性をそっと照らし出す不思議な温もりを持っています。',
@@ -235,7 +235,7 @@ export const ANIMALS: AnimalProfile[] = [
     habitat: '春霞の野原と花咲く小径',
     accentColor: '#B56B7A',
     softTint: '#F8ECEF',
-    imagePath: '/assets/animals/snow-rabbit.jpg',
+    imagePath: './assets/animals/snow-rabbit.jpg',
     keywords: ['豊かな想像力', '純粋な誠実', '繊細な美意識'],
     summary:
       '柔らかな感性で日常のささやかな美しさを拾い集めるユキウサギ。自分の価値観や「本当に心から納得できるか」を何より大切にし、偽りのない生き方を求めます。争いを好まず穏やかに見えますが、誰かの痛みに寄り添う優しさと、独自の表現世界を紡ぎ出す想像力は、森のどの動物にも真似できない宝物です。',
@@ -271,7 +271,7 @@ export const ANIMALS: AnimalProfile[] = [
     habitat: '光あふれる森の広場',
     accentColor: '#C28B37',
     softTint: '#FAF2E1',
-    imagePath: '/assets/animals/golden-retriever.jpg',
+    imagePath: './assets/animals/golden-retriever.jpg',
     keywords: ['太陽の包容力', '引き出す力', '誠実な情熱'],
     summary:
       'そこにいるだけで場の空気がふっと明るくなるゴールデンレトリバー。人の長所や隠れた才能に自然と目が向き、「あなたならできるよ」と心から背中を押す天性の導き手です。共感力と行動力の両方を備えており、バラバラだった人たちを温かなひとつの輪へと結びつける求心力を持っています。',
@@ -307,7 +307,7 @@ export const ANIMALS: AnimalProfile[] = [
     habitat: '陽光きらめく森の清流',
     accentColor: '#3F7C85',
     softTint: '#E6F2F4',
-    imagePath: '/assets/animals/otter.jpg',
+    imagePath: './assets/animals/otter.jpg',
     keywords: ['尽きない好奇心', '心をほどく魅力', '自由なひらめき'],
     summary:
       'きらきらした瞳で「これ、面白そう！」を次々と見つけ出すカワウソ。人懐っこくオープンな心で誰の壁もすっと溶かし、退屈な日常に魔法のようなワクワクを吹き込みます。一見ただ楽しそうに見えて、実は人の心の機微にとても敏感で、誰かがひとりぼっちにならないようにそっと気を配る優しさも秘めています。',
@@ -345,7 +345,7 @@ export const ANIMALS: AnimalProfile[] = [
     habitat: '年輪刻む大木の森',
     accentColor: '#6E4F3A',
     softTint: '#F2ECE6',
-    imagePath: '/assets/animals/brown-bear.jpg',
+    imagePath: './assets/animals/brown-bear.jpg',
     keywords: ['揺るがぬ誠実', '確かな実務力', '静かな安心感'],
     summary:
       '派手なアピールはしなくとも、引き受けた約束は必ず最後までやり遂げるヒグマ。根拠のない思いつきよりも、積み重ねてきた経験と確かな事実を重んじます。周囲が慌てる場面でも動じずに一つひとつ整えていく姿は、森の仲間たちにとって「この人がいれば大丈夫」と思える最大の拠り所です。',
@@ -381,7 +381,7 @@ export const ANIMALS: AnimalProfile[] = [
     habitat: '落ち葉ふかふかの木漏れ日林',
     accentColor: '#8C6D46',
     softTint: '#F5EFE4',
-    imagePath: '/assets/animals/hedgehog.jpg',
+    imagePath: './assets/animals/hedgehog.jpg',
     keywords: ['細やかな気配り', '温かな記憶力', '静かな献身'],
     summary:
       '控えめで優しい眼差しを持ちながら、大切な人のためなら驚くほどの粘り強さを発揮するハリネズミ。「あの人が好きだったお茶」「少し疲れていそうな表情」など、他の人が見過ごす小さなサインを丁寧にすくい上げます。安心できる暮らしと穏やかな調和を、日々の小さな思いやりでそっと編み上げる存在です。',
@@ -417,7 +417,7 @@ export const ANIMALS: AnimalProfile[] = [
     habitat: '陽光そそぐ黄金の草原',
     accentColor: '#B06A2B',
     softTint: '#F8EDE2',
-    imagePath: '/assets/animals/lion.jpg',
+    imagePath: './assets/animals/lion.jpg',
     keywords: ['明快なリーダーシップ', '実直な実行力', '仲間への誇り'],
     summary:
       '背筋を伸ばし、正面から物事に向き合う堂々としたライオン。曖昧な先延ばしを嫌い、事実とルールに基づいてテキパキと仕組みを整えていきます。口調がはっきりしているため厳格に見えることもありますが、根底にあるのは「仲間全員が報われる結果を出したい」という熱い責任感と面倒見の良さです。',
@@ -453,7 +453,7 @@ export const ANIMALS: AnimalProfile[] = [
     habitat: 'きらめく入江と潮風の岬',
     accentColor: '#3D6E8E',
     softTint: '#E7F0F6',
-    imagePath: '/assets/animals/dolphin.svg',
+    imagePath: './assets/animals/dolphin.svg',
     keywords: ['温かな社交性', '場を整える力', '寄り添う誠実'],
     summary:
       '軽やかな声と柔らかな笑顔で、人々が自然と集まる居場所をつくるイルカ。誰かが輪に入りづらそうにしていれば真っ先に声をかけ、みんなで喜びを分かち合うことに何よりの幸せを感じます。気配りだけでなく段取り上手でもあり、楽しいイベントや心地よい人間関係をさりげなく支える名ホストです。',
@@ -491,7 +491,7 @@ export const ANIMALS: AnimalProfile[] = [
     habitat: '静寂の岩場と深い常緑樹林',
     accentColor: '#3D4E4F',
     softTint: '#E9EEEE',
-    imagePath: '/assets/animals/black-panther.jpg',
+    imagePath: './assets/animals/black-panther.jpg',
     keywords: ['冷静な即応力', '研ぎ澄まされた技', '飾らぬ自由'],
     summary:
       '多くを語らず、確かな観察と手際の良さで問題を鮮やかに解決するクロヒョウ。複雑な理論をこねくり回すより、実際に触れて試しながら仕組みを体得していく実践派です。普段は省エネでマイペースですが、いざトラブルや緊急事態が起きると誰より冷静に最善手を打ち、周囲を驚かせます。',
@@ -527,7 +527,7 @@ export const ANIMALS: AnimalProfile[] = [
     habitat: '木漏れ日ゆれる竹と楓の森',
     accentColor: '#B6533E',
     softTint: '#F8ECE8',
-    imagePath: '/assets/animals/red-panda.jpg',
+    imagePath: './assets/animals/red-panda.jpg',
     keywords: ['鋭い美意識', 'やわらかな芯', '今を味わう感性'],
     summary:
       '光や色、質感、音楽といった「今この瞬間の美しさ」に誰より敏感なレッサーパンダ。人前で自分を誇示することは少ないものの、持ち物や空間、表現の端々にハッとするほど洗練されたセンスが宿ります。穏やかで平和を愛する一方、「自分の感性に嘘はつきたくない」という静かで確かな芯を持っています。',
@@ -563,7 +563,7 @@ export const ANIMALS: AnimalProfile[] = [
     habitat: '風吹き抜ける広大な草原',
     accentColor: '#C46B33',
     softTint: '#FAF0E6',
-    imagePath: '/assets/animals/cheetah.jpg',
+    imagePath: './assets/animals/cheetah.jpg',
     keywords: ['電光石火の行動', '鋭い現実眼', '場を動かす度胸'],
     summary:
       '「まずやってみよう！」の軽やかさと抜群の瞬発力を持つチーター。机上の空論にとどまらず、現場の空気と相手の表情を瞬時に読み取って最適解へ飛び込みます。スリルや新しい挑戦ほど瞳が輝き、停滞した空気を一気に吹き飛ばす爽快なエネルギーで、周囲に勇気と活気をもたらします。',
@@ -599,7 +599,7 @@ export const ANIMALS: AnimalProfile[] = [
     habitat: '陽光と花の香る南の森',
     accentColor: '#C85A6A',
     softTint: '#FAECEE',
-    imagePath: '/assets/animals/cockatoo.svg',
+    imagePath: './assets/animals/cockatoo.svg',
     keywords: ['輝く表現力', '今を祝う心', '愛され上手'],
     summary:
       'ふわりと冠羽を広げ、いるだけでその場を華やかな祝祭に変えてしまうコバタン。楽しいこと、美しいもの、美味しい時間を誰かと分かち合う天才です。人に対する温かな関心と抜群のセンスを持ち、「今ここ」を全力で楽しむ姿が、周りの人の緊張や悩みを自然とほぐしていきます。',
