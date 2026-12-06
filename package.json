@@ -2,7 +2,7 @@
   "name": "anima-flora",
   "private": true,
   "version": "1.0.0",
-  "description": "森の標本室 ANIMA FLORA — 4軸×16タイプのボタニカル動物性格診断Webアプリ",
+  "description": "森の標本室 ANIMA FLORA — 5次元ビッグファイブ×99種のボタニカル動物性格診断Webアプリ",
   "type": "module",
   "scripts": {
     "dev": "vite",

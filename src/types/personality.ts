@@ -97,6 +97,8 @@ export interface DiagnosisResult {
   vector: BigFiveVector;
   axes: Record<AxisId, AxisScore>;
   completedAt?: string;
+  /** Optional nickname entered before the quiz */
+  nickname?: string;
 }
 
 export type CompatibilityRank =
@@ -130,6 +132,9 @@ export interface CompatibilityReport {
 
 export type AppView =
   | 'landing'
+  | 'history'
+  | 'profile'
+  | 'breath'
   | 'quiz'
   | 'analyzing'
   | 'result'

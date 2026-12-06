@@ -1,8 +1,7 @@
 import React, { useEffect, useRef } from 'react';
-import { ArrowLeft, ArrowRight, Feather } from 'lucide-react';
 import { ANSWER_CHOICES, QUESTIONS } from '../data/questions';
 import type { AnswerMap, AnswerValue } from '../types/personality';
-import { CornerFiligree } from './BotanicalOrnaments';
+import { AnswerIcon } from './BotanicalOrnaments';
 
 interface QuizViewProps {
   answers: AnswerMap;
@@ -12,6 +11,14 @@ interface QuizViewProps {
   onComplete: (finalAnswers: AnswerMap) => void;
   onCancel: () => void;
 }
+
+const ICON_TINTS: Record<number, string> = {
+  2: '#F1DCDC',
+  1: '#F6E6E3',
+  0: '#F4ECDD',
+  [-1]: '#E6EEE4',
+  [-2]: '#D9E5D8',
+};
 
 export const QuizView: React.FC<QuizViewProps> = ({
   answers,
@@ -24,47 +31,36 @@ export const QuizView: React.FC<QuizViewProps> = ({
   const question = QUESTIONS[currentIndex];
   const total = QUESTIONS.length;
   const selectedValue = answers[question.id];
-  const autoAdvanceTimer = useRef<number | null>(null);
-  const progressPercent = Math.round(((currentIndex + (selectedValue !== undefined ? 1 : 0)) / total) * 100);
+  const timer = useRef<number | null>(null);
 
-  useEffect(() => {
-    return () => {
-      if (autoAdvanceTimer.current !== null) {
-        window.clearTimeout(autoAdvanceTimer.current);
-      }
-    };
-  }, []);
+  const chapterQuestions = QUESTIONS.filter((q) => q.chapter === question.chapter);
+  const posInChapter = chapterQuestions.findIndex((q) => q.id === question.id);
+  const [chapterNo, chapterName] = question.chapterTitle.split('・');
+
+  useEffect(
+    () => () => {
+      if (timer.current !== null) window.clearTimeout(timer.current);
+    },
+    [],
+  );
 
   const handleChoose = (value: AnswerValue) => {
     const updated: AnswerMap = { ...answers, [question.id]: value };
     onSelectAnswer(question.id, value);
-
-    if (autoAdvanceTimer.current !== null) {
-      window.clearTimeout(autoAdvanceTimer.current);
-    }
-
-    autoAdvanceTimer.current = window.setTimeout(() => {
-      if (currentIndex + 1 < total) {
-        onChangeIndex(currentIndex + 1);
-      } else {
-        onComplete(updated);
-      }
-    }, 200);
+    if (timer.current !== null) window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => {
+      if (currentIndex + 1 < total) onChangeIndex(currentIndex + 1);
+      else onComplete(updated);
+    }, 420);
   };
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.metaKey || event.ctrlKey || event.altKey) return;
-      const keyMap: Record<string, AnswerValue> = {
-        '1': 2,
-        '2': 1,
-        '3': 0,
-        '4': -1,
-        '5': -2,
-      };
-      if (keyMap[event.key] !== undefined) {
+      const choice = ANSWER_CHOICES.find((c) => c.keyHint === event.key);
+      if (choice) {
         event.preventDefault();
-        handleChoose(keyMap[event.key]);
+        handleChoose(choice.value);
       } else if ((event.key === 'Backspace' || event.key === 'ArrowLeft') && currentIndex > 0) {
         event.preventDefault();
         onChangeIndex(currentIndex - 1);
@@ -74,108 +70,71 @@ export const QuizView: React.FC<QuizViewProps> = ({
     return () => window.removeEventListener('keydown', onKeyDown);
   });
 
-  const allAnswered = QUESTIONS.every((q) => answers[q.id] !== undefined);
-
   return (
-    <div className="quiz-wrapper">
-      <div className="quiz-progress-header">
-        <div className="quiz-progress-meta">
-          <span className="quiz-chapter-label">{question.chapterTitle}</span>
-          <span className="quiz-counter" aria-label={`全${total}問中 ${currentIndex + 1}問目`}>
-            {String(currentIndex + 1).padStart(2, '0')} / {total}
-          </span>
+    <section className="screen" aria-labelledby="q-prompt">
+      <div className="question" key={question.id}>
+        <p className="scene-layer">
+          {chapterNo}　{chapterName}
+        </p>
+        <div className="p-dots" aria-hidden="true">
+          {chapterQuestions.map((q, i) => (
+            <i key={q.id} className={i < posInChapter ? 'done' : i === posInChapter ? 'now' : ''} />
+          ))}
         </div>
-        <div
-          className="vine-track"
-          role="progressbar"
-          aria-label="診断の進捗"
-          aria-valuenow={progressPercent}
-          aria-valuemin={0}
-          aria-valuemax={100}
-        >
-          <div className="vine-fill" style={{ width: `${Math.max(4, progressPercent)}%` }} />
-        </div>
-      </div>
+        <p className="q-count" aria-label={`全${total}問中 ${currentIndex + 1}問目`}>
+          {currentIndex + 1} / {total}
+        </p>
+        <h1 className="scene-title">{question.scene}</h1>
+        <p id="q-prompt" className="q-prompt">
+          {question.prompt}
+        </p>
 
-      <section className="specimen-sheet quiz-card" aria-labelledby="quiz-question-heading">
-        <CornerFiligree />
-        <div key={question.id} className="quiz-card-body">
-          <div className="quiz-scene-tag">
-            <Feather size={14} aria-hidden="true" />
-            <span>情景：{question.scene}</span>
-          </div>
-
-          <h1 id="quiz-question-heading" className="quiz-prompt">
-            {question.prompt}
-          </h1>
-
-          <div className="choice-stack" role="radiogroup" aria-labelledby="quiz-question-heading">
-            {ANSWER_CHOICES.map((choice) => {
-              const isSelected = selectedValue === choice.value;
-              return (
-                <button
-                  key={choice.value}
-                  type="button"
-                  role="radio"
-                  aria-checked={isSelected}
-                  className={`choice-option ${isSelected ? 'is-selected' : ''}`}
-                  onClick={() => handleChoose(choice.value)}
+        <div className="cards" role="radiogroup" aria-labelledby="q-prompt">
+          {ANSWER_CHOICES.map((choice) => {
+            const chosen = selectedValue === choice.value;
+            return (
+              <button
+                key={choice.value}
+                type="button"
+                role="radio"
+                aria-checked={chosen}
+                className={`card-opt ${chosen ? 'chosen' : ''}`}
+                onClick={() => handleChoose(choice.value)}
+              >
+                <span
+                  className="icon-wrap"
+                  style={{ '--ic': ICON_TINTS[choice.value] } as React.CSSProperties}
                 >
-                  <span className="choice-option-left">
-                    <span className="choice-pip" aria-hidden="true">
-                      <span className="choice-pip-dot" />
-                    </span>
-                    <span className="choice-label">{choice.label}</span>
-                  </span>
-                  <span className="choice-key" aria-hidden="true">
-                    {choice.keyHint}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+                  <AnswerIcon value={choice.value} />
+                </span>
+                <span>{choice.label}</span>
+                <kbd aria-hidden="true">{choice.keyHint}</kbd>
+              </button>
+            );
+          })}
         </div>
 
-        <div className="quiz-footer-nav">
+        <div className="q-nav">
           <button
             type="button"
-            className="btn-ghost"
-            onClick={() => {
-              if (currentIndex > 0) onChangeIndex(currentIndex - 1);
-              else onCancel();
-            }}
+            className="btn btn-ghost btn-sm"
+            onClick={() => (currentIndex > 0 ? onChangeIndex(currentIndex - 1) : onCancel())}
           >
-            <ArrowLeft size={16} aria-hidden="true" />
-            <span>{currentIndex > 0 ? '前の質問へ' : '表紙へ戻る'}</span>
+            {currentIndex > 0 ? 'ひとつ前へ' : 'トップへ'}
           </button>
-
-          <span className="quiz-hint">数字キー 1〜5 でも選択できます</span>
-
-          {currentIndex + 1 < total ? (
-            <button
-              type="button"
-              className="btn-ghost"
-              disabled={selectedValue === undefined}
-              style={{ opacity: selectedValue === undefined ? 0.45 : 1 }}
-              onClick={() => onChangeIndex(currentIndex + 1)}
-            >
-              <span>次へ</span>
-              <ArrowRight size={16} aria-hidden="true" />
-            </button>
-          ) : (
-            <button
-              type="button"
-              className="btn-primary"
-              style={{ minBlockSize: 42, padding: '8px 18px', fontSize: '0.9rem' }}
-              disabled={!allAnswered}
-              onClick={() => onComplete(answers)}
-            >
-              <span>標本を開く</span>
-              <ArrowRight size={16} aria-hidden="true" />
-            </button>
-          )}
+          <span className="q-hint">数字キー 1〜5 でも答えられます</span>
+          <button
+            type="button"
+            className="btn btn-ghost btn-sm"
+            disabled={selectedValue === undefined}
+            onClick={() =>
+              currentIndex + 1 < total ? onChangeIndex(currentIndex + 1) : onComplete(answers)
+            }
+          >
+            {currentIndex + 1 < total ? '次へ' : '結果へ'}
+          </button>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 };

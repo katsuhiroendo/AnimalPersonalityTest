@@ -1,15 +1,20 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Ambient } from './components/Ambient';
 import { AnalyzingView } from './components/AnalyzingView';
+import { BreathView } from './components/BreathView';
 import { CompatibilityView } from './components/CompatibilityView';
 import { EncyclopediaView } from './components/EncyclopediaView';
 import { Header } from './components/Header';
+import { HistoryView } from './components/HistoryView';
 import { LandingView } from './components/LandingView';
+import { ProfileView } from './components/ProfileView';
 import { QuizView } from './components/QuizView';
 import { ResultView } from './components/ResultView';
 import { ShareCardModal } from './components/ShareCardModal';
 import { ANIMAL_BY_ID, isValidAnimalId } from './data/animals';
 import { QUESTIONS } from './data/questions';
 import { getTopCompatibleAnimals } from './engine/compatibility';
+import { addHistory, loadHistory, removeHistory, type HistoryEntry } from './engine/history';
 import {
   buildResultFromAnimalId,
   decodeVectorParam,
@@ -27,7 +32,10 @@ import type {
 
 const STORAGE_ANSWERS_KEY = 'anima-flora:quiz-answers:v2';
 const STORAGE_RESULT_KEY = 'anima-flora:last-result:v2';
+const STORAGE_NAME_KEY = 'anima-flora:nickname:v1';
 const TOTAL_QUESTIONS = QUESTIONS.length;
+const CHAPTER_COUNT = new Set(QUESTIONS.map((q) => q.chapter)).size;
+const DEFAULT_MOTES = ['#F3C9CF', '#CFE0D3', '#D9D0EA', '#F6E2C0', '#CFE3EE'];
 
 interface InitialRouteState {
   view: AppView;
@@ -43,6 +51,18 @@ function defaultPartnerFor(animalId: AnimalId): AnimalId {
   return top[0]?.animal.id ?? 'otter';
 }
 
+const cleanName = (raw: string | null | undefined): string | undefined => {
+  const name = (raw ?? '').trim().slice(0, 16);
+  return name || undefined;
+};
+
+/** Mix a hex color toward white (0 = original, 1 = white). */
+function lighten(hex: string, amount: number): string {
+  const n = Number.parseInt(hex.replace('#', ''), 16);
+  const ch = (shift: number) => Math.round(((n >> shift) & 255) + (255 - ((n >> shift) & 255)) * amount);
+  return `#${[16, 8, 0].map((s) => ch(s).toString(16).padStart(2, '0')).join('')}`;
+}
+
 function readInitialRoute(): InitialRouteState {
   const params = new URLSearchParams(window.location.search);
   const viewParam = params.get('view');
@@ -56,12 +76,12 @@ function readInitialRoute(): InitialRouteState {
   try {
     const raw = window.localStorage.getItem(STORAGE_RESULT_KEY);
     if (raw) {
-      const parsed = JSON.parse(raw) as { animalId?: string; vector?: string };
+      const parsed = JSON.parse(raw) as { animalId?: string; vector?: string; nickname?: string };
       if (parsed.animalId && isValidAnimalId(parsed.animalId)) {
-        savedResult = buildResultFromAnimalId(
-          parsed.animalId,
-          decodeVectorParam(parsed.vector ?? null),
-        );
+        savedResult = {
+          ...buildResultFromAnimalId(parsed.animalId, decodeVectorParam(parsed.vector ?? null)),
+          nickname: cleanName(parsed.nickname),
+        };
       }
     }
   } catch {
@@ -72,7 +92,10 @@ function readInitialRoute(): InitialRouteState {
 
   if (viewParam === 'result' && isValidAnimalId(animalParam)) {
     const vec = decodeVectorParam(vectorParam);
-    const res = buildResultFromAnimalId(animalParam, vec);
+    const res: DiagnosisResult = {
+      ...buildResultFromAnimalId(animalParam, vec),
+      nickname: vec ? cleanName(params.get('n')) : undefined,
+    };
     return {
       view: 'result',
       result: res,
@@ -83,38 +106,16 @@ function readInitialRoute(): InitialRouteState {
     };
   }
 
-  if (viewParam === 'compatibility') {
-    const a = isValidAnimalId(compatAParam)
-      ? compatAParam
-      : savedResult?.animal.id ?? 'white-owl';
-    const b = isValidAnimalId(compatBParam)
-      ? compatBParam
-      : invitedBy ?? defaultPartnerFor(a);
-    return {
-      view: 'compatibility',
-      result: savedResult,
-      isFromQuiz: Boolean(savedResult),
-      compatA: a,
-      compatB: b,
-      invitedBy,
-    };
-  }
-
-  if (viewParam === 'encyclopedia') {
-    const base = savedResult?.animal.id ?? 'white-owl';
-    return {
-      view: 'encyclopedia',
-      result: savedResult,
-      isFromQuiz: Boolean(savedResult),
-      compatA: base,
-      compatB: defaultPartnerFor(base),
-      invitedBy,
-    };
-  }
-
   const base = savedResult?.animal.id ?? 'white-owl';
+
+  if (viewParam === 'compatibility') {
+    const a = isValidAnimalId(compatAParam) ? compatAParam : base;
+    const b = isValidAnimalId(compatBParam) ? compatBParam : invitedBy ?? defaultPartnerFor(a);
+    return { view: 'compatibility', result: savedResult, isFromQuiz: Boolean(savedResult), compatA: a, compatB: b, invitedBy };
+  }
+
   return {
-    view: 'landing',
+    view: viewParam === 'encyclopedia' ? 'encyclopedia' : 'landing',
     result: savedResult,
     isFromQuiz: Boolean(savedResult),
     compatA: base,
@@ -126,8 +127,7 @@ function readInitialRoute(): InitialRouteState {
 function loadSavedAnswers(): AnswerMap {
   try {
     const raw = window.sessionStorage.getItem(STORAGE_ANSWERS_KEY);
-    if (!raw) return {};
-    return JSON.parse(raw) as AnswerMap;
+    return raw ? (JSON.parse(raw) as AnswerMap) : {};
   } catch {
     return {};
   }
@@ -141,17 +141,20 @@ export const App: React.FC = () => {
   const [result, setResult] = useState<DiagnosisResult | null>(initial.result);
   const [isFromQuiz, setIsFromQuiz] = useState<boolean>(initial.isFromQuiz);
   const [pendingResult, setPendingResult] = useState<DiagnosisResult | null>(null);
-  const [compatPair, setCompatPair] = useState<[AnimalId, AnimalId]>([
-    initial.compatA,
-    initial.compatB,
-  ]);
+  const [compatPair, setCompatPair] = useState<[AnimalId, AnimalId]>([initial.compatA, initial.compatB]);
   const [invitedBy, setInvitedBy] = useState<AnimalId | null>(initial.invitedBy);
+  const [history, setHistory] = useState<HistoryEntry[]>(() => loadHistory());
+  const [nickname, setNickname] = useState<string>(() => {
+    try {
+      return window.localStorage.getItem(STORAGE_NAME_KEY) ?? '';
+    } catch {
+      return '';
+    }
+  });
 
   const [shareModalOpen, setShareModalOpen] = useState(false);
   const [shareModalMode, setShareModalMode] = useState<'result' | 'compatibility'>('result');
-  const [shareCompatReport, setShareCompatReport] = useState<CompatibilityReport | undefined>(
-    undefined,
-  );
+  const [shareCompatReport, setShareCompatReport] = useState<CompatibilityReport | undefined>(undefined);
 
   const [toastMessage, setToastMessage] = useState<string>('');
   const toastTimer = useRef<number | null>(null);
@@ -162,59 +165,116 @@ export const App: React.FC = () => {
     toastTimer.current = window.setTimeout(() => setToastMessage(''), 3400);
   }, []);
 
+  const buildResultUrl = useCallback(
+    (res: DiagnosisResult | null, fromQuiz: boolean): string => {
+      const url = new URL(window.location.origin + window.location.pathname);
+      if (res) {
+        url.searchParams.set('view', 'result');
+        url.searchParams.set('animal', res.animal.id);
+        if (fromQuiz) {
+          url.searchParams.set('v', encodeVectorParam(res.vector));
+          if (res.nickname) url.searchParams.set('n', res.nickname);
+        }
+      }
+      return url.toString();
+    },
+    [],
+  );
+
+  const buildPairUrl = (a: AnimalId, b: AnimalId): string => {
+    const url = new URL(window.location.origin + window.location.pathname);
+    url.searchParams.set('view', 'compatibility');
+    url.searchParams.set('a', a);
+    url.searchParams.set('b', b);
+    return url.toString();
+  };
+
+  // Keep the address bar and title in sync with the current screen.
   useEffect(() => {
     const url = new URL(window.location.href);
     url.search = '';
+    const suffix = '森の標本室 ANIMA FLORA';
 
-    if (view === 'landing') {
-      if (invitedBy) url.searchParams.set('partner', invitedBy);
-      document.title = '森の標本室 ANIMA FLORA | 99種のボタニカル動物性格診断';
-    } else if (view === 'quiz') {
-      document.title = `性格診断（全${TOTAL_QUESTIONS}問）| 森の標本室 ANIMA FLORA`;
-    } else if (view === 'analyzing') {
-      document.title = '99種の標本を照合しています… | 森の標本室 ANIMA FLORA';
-    } else if (view === 'result' && result) {
-      url.searchParams.set('view', 'result');
-      url.searchParams.set('animal', result.animal.id);
-      if (isFromQuiz) {
-        url.searchParams.set('v', encodeVectorParam(result.vector));
-      }
-      document.title = `${result.animal.name}（${result.animal.plateNumber}）| 森の標本室 ANIMA FLORA`;
-    } else if (view === 'compatibility') {
+    if (view === 'result' && result) {
+      window.history.replaceState(null, '', buildResultUrl(result, isFromQuiz));
+      document.title = `${result.animal.name}（${result.animal.epithet}）| ${suffix}`;
+      return;
+    }
+    if (view === 'landing' && invitedBy) url.searchParams.set('partner', invitedBy);
+    if (view === 'compatibility') {
       url.searchParams.set('view', 'compatibility');
       url.searchParams.set('a', compatPair[0]);
       url.searchParams.set('b', compatPair[1]);
-      const aName = ANIMAL_BY_ID[compatPair[0]].name;
-      const bName = ANIMAL_BY_ID[compatPair[1]].name;
-      document.title = `${aName} × ${bName} の相性診断 | 森の標本室 ANIMA FLORA`;
-    } else if (view === 'encyclopedia') {
-      url.searchParams.set('view', 'encyclopedia');
-      document.title = '森の標本図鑑（全99種）| 森の標本室 ANIMA FLORA';
     }
+    if (view === 'encyclopedia') url.searchParams.set('view', 'encyclopedia');
 
+    const titles: Partial<Record<AppView, string>> = {
+      landing: `${suffix} ― 99種の動物でひらく性格診断`,
+      history: `これまでの診断結果 | ${suffix}`,
+      quiz: `性格診断（全${TOTAL_QUESTIONS}問）| ${suffix}`,
+      analyzing: `標本を照合しています… | ${suffix}`,
+      compatibility: `${ANIMAL_BY_ID[compatPair[0]].name} × ${ANIMAL_BY_ID[compatPair[1]].name} の相性 | ${suffix}`,
+      encyclopedia: `森の標本図鑑（全99種）| ${suffix}`,
+    };
+    document.title = titles[view] ?? suffix;
     window.history.replaceState(null, '', url.toString());
-  }, [view, result, isFromQuiz, compatPair, invitedBy]);
+  }, [view, result, isFromQuiz, compatPair, invitedBy, buildResultUrl]);
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  // Tint the paper and the floating motes with the current animal's colors.
+  const tintAnimal =
+    view === 'result' && result
+      ? result.animal
+      : view === 'compatibility'
+        ? ANIMAL_BY_ID[compatPair[0]]
+        : null;
+  useEffect(() => {
+    document.body.style.setProperty('--tint', tintAnimal ? tintAnimal.softTint : '#FBF7F2');
+  }, [tintAnimal]);
+  const moteColors = useMemo(
+    () =>
+      tintAnimal
+        ? [lighten(tintAnimal.accentColor, 0.55), lighten(tintAnimal.accentColor, 0.72), tintAnimal.softTint, '#F6E2C0', '#F3C9CF']
+        : DEFAULT_MOTES,
+    [tintAnimal],
+  );
+
+  const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+  const go = (next: AppView) => {
+    setView(next);
+    scrollToTop();
   };
 
   const handleStartQuiz = (resume = false) => {
     if (resume) {
-      const answeredCount = Object.keys(answers).length;
-      setQuizIndex(Math.min(TOTAL_QUESTIONS - 1, answeredCount));
-    } else {
-      setAnswers({});
-      try {
-        window.sessionStorage.removeItem(STORAGE_ANSWERS_KEY);
-      } catch {
-        // ignore storage errors
-      }
-      setQuizIndex(0);
+      setQuizIndex(Math.min(TOTAL_QUESTIONS - 1, Object.keys(answers).length));
+      go('quiz');
+      return;
     }
-    setView('quiz');
-    scrollToTop();
+    setAnswers({});
+    try {
+      window.sessionStorage.removeItem(STORAGE_ANSWERS_KEY);
+    } catch {
+      // ignore storage errors
+    }
+    setQuizIndex(0);
+    go('profile');
   };
+
+  const handleProfileSubmit = (name: string) => {
+    setNickname(name);
+    try {
+      if (name) window.localStorage.setItem(STORAGE_NAME_KEY, name);
+      else window.localStorage.removeItem(STORAGE_NAME_KEY);
+    } catch {
+      // ignore
+    }
+    go('breath');
+  };
+
+  const handleBreathDone = useCallback(() => {
+    setView('quiz');
+    window.scrollTo({ top: 0 });
+  }, []);
 
   const handleSelectAnswer = (questionId: number, value: AnswerValue) => {
     setAnswers((prev) => {
@@ -229,23 +289,28 @@ export const App: React.FC = () => {
   };
 
   const handleCompleteQuiz = (finalAnswers: AnswerMap) => {
-    const computed = evaluateAnswers(finalAnswers);
-    setPendingResult(computed);
-    setView('analyzing');
-    scrollToTop();
+    setPendingResult({ ...evaluateAnswers(finalAnswers), nickname: cleanName(nickname) });
+    go('analyzing');
   };
 
   const handleAnalysisFinished = useCallback(() => {
     if (!pendingResult) return;
     setResult(pendingResult);
     setIsFromQuiz(true);
+    const encoded = encodeVectorParam(pendingResult.vector);
+    setHistory(
+      addHistory({
+        at: pendingResult.completedAt ?? new Date().toISOString(),
+        animalId: pendingResult.animal.id,
+        vector: encoded,
+        matchPercent: pendingResult.matchPercent,
+        nickname: pendingResult.nickname,
+      }),
+    );
     try {
       window.localStorage.setItem(
         STORAGE_RESULT_KEY,
-        JSON.stringify({
-          animalId: pendingResult.animal.id,
-          vector: encodeVectorParam(pendingResult.vector),
-        }),
+        JSON.stringify({ animalId: pendingResult.animal.id, vector: encoded, nickname: pendingResult.nickname }),
       );
       window.sessionStorage.removeItem(STORAGE_ANSWERS_KEY);
     } catch {
@@ -256,112 +321,104 @@ export const App: React.FC = () => {
       setCompatPair([pendingResult.animal.id, invitedBy]);
       setInvitedBy(null);
       setView('compatibility');
-      showToast(
-        `あなたは99種の中の「${pendingResult.animal.name}」でした！お相手との相性レポートを開きました。`,
-      );
+      showToast(`あなたは「${pendingResult.animal.name}」でした。お相手との相性をひらきました。`);
     } else {
       setCompatPair([pendingResult.animal.id, defaultPartnerFor(pendingResult.animal.id)]);
       setView('result');
     }
-    scrollToTop();
+    window.scrollTo({ top: 0 });
   }, [pendingResult, invitedBy, showToast]);
 
   const handleNavigate = (target: AppView) => {
-    if (target === 'quiz') {
-      const count = Object.keys(answers).length;
-      handleStartQuiz(count > 0 && count < TOTAL_QUESTIONS);
-      return;
-    }
     if (target === 'result' && !result) {
       handleStartQuiz(false);
       return;
     }
-    setView(target);
-    scrollToTop();
+    go(target);
   };
 
   const handleSelectSpecimen = (animalId: AnimalId) => {
-    const preview = buildResultFromAnimalId(animalId);
-    setResult(preview);
+    setResult(buildResultFromAnimalId(animalId));
     setIsFromQuiz(false);
-    setView('result');
-    scrollToTop();
+    go('result');
+  };
+
+  const handleOpenHistoryEntry = (entry: HistoryEntry) => {
+    setResult({
+      ...buildResultFromAnimalId(entry.animalId, decodeVectorParam(entry.vector)),
+      nickname: entry.nickname,
+      completedAt: entry.at,
+    });
+    setIsFromQuiz(true);
+    go('result');
   };
 
   const handleOpenCompatibilityWith = (partnerId?: AnimalId) => {
     const primary = result?.animal.id ?? compatPair[0];
-    const partner = partnerId ?? defaultPartnerFor(primary);
-    setCompatPair([primary, partner]);
-    setView('compatibility');
-    scrollToTop();
+    setCompatPair([primary, partnerId ?? defaultPartnerFor(primary)]);
+    go('compatibility');
   };
 
-  const buildResultUrl = (res: DiagnosisResult | null): string => {
-    const url = new URL(window.location.origin + window.location.pathname);
-    if (res) {
-      url.searchParams.set('view', 'result');
-      url.searchParams.set('animal', res.animal.id);
-      if (isFromQuiz) {
-        url.searchParams.set('v', encodeVectorParam(res.vector));
-      }
+  const copyText = async (text: string, okMessage: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(okMessage);
+    } catch {
+      showToast('コピーできませんでした。URLを手動で共有してください。');
     }
-    return url.toString();
   };
 
-  const buildPairUrl = (a: AnimalId, b: AnimalId): string => {
-    const url = new URL(window.location.origin + window.location.pathname);
-    url.searchParams.set('view', 'compatibility');
-    url.searchParams.set('a', a);
-    url.searchParams.set('b', b);
-    return url.toString();
-  };
-
-  const handleCopyInviteLink = async (animalId: AnimalId) => {
+  const handleCopyInviteLink = (animalId: AnimalId) => {
     const url = new URL(window.location.origin + window.location.pathname);
     url.searchParams.set('partner', animalId);
-    try {
-      await navigator.clipboard.writeText(url.toString());
-      showToast(
-        `「${ANIMAL_BY_ID[animalId].name}」からの相性招待リンクをコピーしました！友達に送ってみましょう。`,
-      );
-    } catch {
-      showToast('リンクのコピーに失敗しました。URLを手動で共有してください。');
-    }
-  };
-
-  const handleCopyPairUrl = async () => {
-    const pairUrl = buildPairUrl(compatPair[0], compatPair[1]);
-    try {
-      await navigator.clipboard.writeText(pairUrl);
-      showToast('ふたりの相性診断URLをコピーしました。');
-    } catch {
-      showToast('URLのコピーに失敗しました。');
-    }
+    copyText(url.toString(), `「${ANIMAL_BY_ID[animalId].name}」からの招待リンクをコピーしました。友だちに送ってみましょう。`);
   };
 
   const answeredCount = Object.keys(answers).length;
   const hasSavedProgress = answeredCount > 0 && answeredCount < TOTAL_QUESTIONS;
-
-  const activeShareUrl =
-    shareModalMode === 'result'
-      ? buildResultUrl(result)
-      : buildPairUrl(compatPair[0], compatPair[1]);
+  const resultUrl = buildResultUrl(result, isFromQuiz);
+  const activeShareUrl = shareModalMode === 'result' ? resultUrl : buildPairUrl(compatPair[0], compatPair[1]);
+  const chapterIndex = view === 'quiz' ? QUESTIONS[quizIndex].chapter - 1 : null;
 
   return (
     <>
-      <Header currentView={view} hasResult={Boolean(result)} onNavigate={handleNavigate} />
+      <Ambient colors={moteColors} swirl={view === 'analyzing'} />
+      <Header
+        currentView={view}
+        hasResult={Boolean(result)}
+        chapterIndex={chapterIndex}
+        chapterCount={CHAPTER_COUNT}
+        onNavigate={handleNavigate}
+      />
 
-      <main id="main-content" className="main-stage" tabIndex={-1}>
+      <main id="main-content" tabIndex={-1} key={view}>
         {view === 'landing' && (
           <LandingView
             invitedByAnimal={invitedBy ? ANIMAL_BY_ID[invitedBy] : null}
             hasSavedProgress={hasSavedProgress}
+            historyCount={history.length}
             onStartQuiz={handleStartQuiz}
+            onOpenHistory={() => go('history')}
             onOpenCompatibility={handleOpenCompatibilityWith}
-            onOpenEncyclopedia={() => handleNavigate('encyclopedia')}
+            onOpenEncyclopedia={() => go('encyclopedia')}
             onSelectSpecimen={handleSelectSpecimen}
           />
         )}
+
+        {view === 'history' && (
+          <HistoryView
+            entries={history}
+            onOpen={handleOpenHistoryEntry}
+            onDelete={(key) => setHistory(removeHistory(key))}
+            onBack={() => go('landing')}
+          />
+        )}
+
+        {view === 'profile' && (
+          <ProfileView initialName={nickname} onSubmit={handleProfileSubmit} onBack={() => go('landing')} />
+        )}
+
+        {view === 'breath' && <BreathView onDone={handleBreathDone} />}
 
         {view === 'quiz' && (
           <QuizView
@@ -370,7 +427,7 @@ export const App: React.FC = () => {
             onSelectAnswer={handleSelectAnswer}
             onChangeIndex={setQuizIndex}
             onComplete={handleCompleteQuiz}
-            onCancel={() => handleNavigate('landing')}
+            onCancel={() => go('landing')}
           />
         )}
 
@@ -380,13 +437,16 @@ export const App: React.FC = () => {
           <ResultView
             result={result}
             isFromQuiz={isFromQuiz}
+            shareUrl={resultUrl}
             onOpenShareModal={() => {
               setShareModalMode('result');
               setShareModalOpen(true);
             }}
             onCopyInviteLink={handleCopyInviteLink}
+            onCopyUrl={(url) => copyText(url, '結果のURLをコピーしました。')}
             onOpenCompatibilityWith={handleOpenCompatibilityWith}
             onSelectSpecimen={handleSelectSpecimen}
+            onOpenEncyclopedia={() => go('encyclopedia')}
             onRetakeQuiz={() => handleStartQuiz(false)}
           />
         )}
@@ -401,7 +461,7 @@ export const App: React.FC = () => {
               setShareModalMode('compatibility');
               setShareModalOpen(true);
             }}
-            onCopyPairUrl={handleCopyPairUrl}
+            onCopyPairUrl={() => copyText(buildPairUrl(compatPair[0], compatPair[1]), 'ふたりの相性のURLをコピーしました。')}
             onCopyInviteLink={handleCopyInviteLink}
             onInspectAnimal={handleSelectSpecimen}
           />
@@ -415,18 +475,7 @@ export const App: React.FC = () => {
         )}
       </main>
 
-      <footer className="site-footer">
-        <div
-          className="font-serif-en"
-          lang="en"
-          style={{ letterSpacing: '0.2em', color: 'var(--accent-gold)', marginBottom: 4 }}
-        >
-          ANIMA FLORA — 99 SPECIES BOTANICAL PERSONALITY ATLAS
-        </div>
-        <div>
-          森の標本室｜5次元ビッグファイブと全99種の動物で紐解く性格・相性診断（登録不要・ブラウザ内完結）
-        </div>
-      </footer>
+      <p className="credit">森の標本室 ANIMA FLORA ― 登録不要・診断はすべてこの端末の中で行われます</p>
 
       <ShareCardModal
         open={shareModalOpen}
@@ -439,7 +488,7 @@ export const App: React.FC = () => {
       />
 
       <div aria-live="polite" aria-atomic="true">
-        {toastMessage && <div className="toast-banner">{toastMessage}</div>}
+        {toastMessage && <div className="toast">{toastMessage}</div>}
       </div>
     </>
   );

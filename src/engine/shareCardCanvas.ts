@@ -39,7 +39,7 @@ function drawGoldCornerOrnament(
   dy: number,
 ): void {
   ctx.save();
-  ctx.strokeStyle = '#B58E4C';
+  ctx.strokeStyle = '#C2A26B';
   ctx.lineWidth = 2.4;
   ctx.beginPath();
   ctx.moveTo(x, y + dy * 28);
@@ -49,7 +49,7 @@ function drawGoldCornerOrnament(
 
   ctx.beginPath();
   ctx.arc(x + dx * 10, y + dy * 10, 3.2, 0, Math.PI * 2);
-  ctx.fillStyle = '#C6A360';
+  ctx.fillStyle = '#C2A26B';
   ctx.fill();
   ctx.restore();
 }
@@ -93,9 +93,9 @@ function drawBotanicalFrame(
   accentColor: string,
 ): void {
   const bg = ctx.createLinearGradient(0, 0, width, height);
-  bg.addColorStop(0, '#FCF8EF');
-  bg.addColorStop(0.5, '#F8F2E4');
-  bg.addColorStop(1, '#F3EBD9');
+  bg.addColorStop(0, '#FDFAF6');
+  bg.addColorStop(0.5, '#FBF7F2');
+  bg.addColorStop(1, '#F6EEE6');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, width, height);
 
@@ -168,8 +168,8 @@ export async function renderResultShareCard(
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
 
-  ctx.fillStyle = '#8F7140';
-  ctx.font = '600 24px "Cormorant Garamond", Georgia, serif';
+  ctx.fillStyle = '#B08F57';
+  ctx.font = '600 24px "Shippori Mincho", serif';
   ctx.fillText('A N I M A   F L O R A   —   9 9 種 の 森 の 標 本 室', width / 2, isStory ? 118 : 102);
 
   const lineY = isStory ? 154 : 132;
@@ -182,7 +182,7 @@ export async function renderResultShareCard(
   ctx.lineTo(width / 2 + 220, lineY);
   ctx.stroke();
 
-  ctx.fillStyle = '#B58E4C';
+  ctx.fillStyle = '#C2A26B';
   ctx.save();
   ctx.translate(width / 2, lineY);
   ctx.rotate(Math.PI / 4);
@@ -190,7 +190,7 @@ export async function renderResultShareCard(
   ctx.restore();
 
   ctx.fillStyle = animal.accentColor;
-  ctx.font = 'italic 600 30px "Cormorant Garamond", Georgia, serif';
+  ctx.font = 'italic 600 30px "Shippori Mincho", serif';
   ctx.fillText(
     `${animal.plateNumber} / 99   ·   ${animal.latinName}   ·   共鳴度 ${matchPercent}%`,
     width / 2,
@@ -235,11 +235,11 @@ export async function renderResultShareCard(
   ctx.font = '600 28px "Shippori Mincho", serif';
   ctx.fillText(`— ${animal.epithet} —`, width / 2, nameBaseY);
 
-  ctx.fillStyle = '#232B24';
+  ctx.fillStyle = '#3B302C';
   ctx.font = `700 ${isStory ? 68 : 58}px "Shippori Mincho", serif`;
   ctx.fillText(animal.name, width / 2, nameBaseY + (isStory ? 72 : 58));
 
-  ctx.fillStyle = '#4B554C';
+  ctx.fillStyle = '#6B5A52';
   ctx.font = `500 ${isStory ? 28 : 23}px "Zen Kaku Gothic New", sans-serif`;
   const afterCatchY = drawWrappedText(
     ctx,
@@ -300,16 +300,16 @@ export async function renderResultShareCard(
 
     ctx.font = `700 ${isStory ? 24 : 20}px "Zen Kaku Gothic New", sans-serif`;
     ctx.textAlign = 'right';
-    ctx.fillStyle = '#232B24';
+    ctx.fillStyle = '#3B302C';
     ctx.fillText(meta.shortName, barX - 24, ry);
 
     ctx.textAlign = 'left';
     ctx.fillStyle = animal.accentColor;
-    ctx.font = `700 ${isStory ? 24 : 20}px "Cormorant Garamond", Georgia, serif`;
+    ctx.font = `700 ${isStory ? 24 : 20}px "Shippori Mincho", serif`;
     ctx.fillText(`${score}%`, barX + barW + 22, ry);
 
     drawRoundedRect(ctx, barX, ry - barH / 2, barW, barH, barH / 2);
-    ctx.fillStyle = '#EAE2D2';
+    ctx.fillStyle = '#EFE6DE';
     ctx.fill();
 
     const fillW = Math.max(12, (score / 100) * barW);
@@ -327,7 +327,7 @@ export async function renderResultShareCard(
   });
 
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#7A6B52';
+  ctx.fillStyle = '#9A8A80';
   ctx.font = '500 22px "Zen Kaku Gothic New", sans-serif';
   ctx.fillText(
     `共鳴する草花：${animal.botanicalPair}  ｜  森の標本室 ANIMA FLORA`,
@@ -363,11 +363,11 @@ export async function renderCompatibilityShareCard(
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
 
-  ctx.fillStyle = '#8F7140';
-  ctx.font = '600 24px "Cormorant Garamond", Georgia, serif';
+  ctx.fillStyle = '#B08F57';
+  ctx.font = '600 24px "Shippori Mincho", serif';
   ctx.fillText('A N I M A   F L O R A   —   ふ た り の 標 本 相 性', width / 2, 108);
 
-  ctx.fillStyle = '#2E4F3E';
+  ctx.fillStyle = '#A9686C';
   ctx.font = '600 32px "Shippori Mincho", serif';
   ctx.fillText(`✦  ${rank}  ✦`, width / 2, 168);
 
@@ -405,17 +405,17 @@ export async function renderCompatibilityShareCard(
       ctx.drawImage(im, x, imgY, cardSize, cardSize);
       ctx.restore();
     } catch {
-      ctx.fillStyle = '#EFE8D8';
+      ctx.fillStyle = '#EFE6DE';
       drawRoundedRect(ctx, x, imgY, cardSize, cardSize, 16);
       ctx.fill();
     }
 
-    ctx.fillStyle = '#232B24';
+    ctx.fillStyle = '#3B302C';
     ctx.font = '700 32px "Shippori Mincho", serif';
     ctx.fillText(name, x + cardSize / 2, imgY + cardSize + 52);
 
     ctx.fillStyle = accent;
-    ctx.font = 'italic 600 22px "Cormorant Garamond", Georgia, serif';
+    ctx.font = 'italic 600 22px "Shippori Mincho", serif';
     ctx.fillText(plateNo, x + cardSize / 2, imgY + cardSize + 88);
   };
 
@@ -429,24 +429,24 @@ export async function renderCompatibilityShareCard(
   ctx.arc(width / 2, centerY, 44, 0, Math.PI * 2);
   ctx.fillStyle = '#FFFDF8';
   ctx.fill();
-  ctx.strokeStyle = '#B58E4C';
+  ctx.strokeStyle = '#C2A26B';
   ctx.lineWidth = 2.5;
   ctx.stroke();
 
-  ctx.fillStyle = '#B58E4C';
-  ctx.font = 'italic 600 42px "Cormorant Garamond", Georgia, serif';
+  ctx.fillStyle = '#C2A26B';
+  ctx.font = 'italic 600 42px "Shippori Mincho", serif';
   ctx.fillText('×', width / 2, centerY + 2);
 
   const scoreY = 746;
-  ctx.fillStyle = '#8F7140';
+  ctx.fillStyle = '#B08F57';
   ctx.font = '600 22px "Zen Kaku Gothic New", sans-serif';
   ctx.fillText('森の共鳴スコア（全9,801通り）', width / 2, scoreY - 46);
 
-  ctx.fillStyle = '#2E4F3E';
-  ctx.font = '700 108px "Cormorant Garamond", Georgia, serif';
+  ctx.fillStyle = '#A9686C';
+  ctx.font = '700 108px "Shippori Mincho", serif';
   ctx.fillText(`${score}%`, width / 2, scoreY + 22);
 
-  ctx.fillStyle = '#232B24';
+  ctx.fillStyle = '#3B302C';
   ctx.font = '700 36px "Shippori Mincho", serif';
   ctx.fillText(`「${pairTitle}」`, width / 2, scoreY + 124);
 
@@ -465,7 +465,7 @@ export async function renderCompatibilityShareCard(
   ctx.font = '500 26px "Zen Kaku Gothic New", sans-serif';
   drawWrappedText(ctx, summary, width / 2, boxY + 66, boxW - 84, 46, 4);
 
-  ctx.fillStyle = '#7A6B52';
+  ctx.fillStyle = '#9A8A80';
   ctx.font = '500 22px "Zen Kaku Gothic New", sans-serif';
   ctx.fillText('森の標本室 ANIMA FLORA  ｜  99種のボタニカル動物性格診断', width / 2, height - 96);
 

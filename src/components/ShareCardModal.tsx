@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Copy, Download, Share2, X } from 'lucide-react';
 import {
   renderCompatibilityShareCard,
   renderResultShareCard,
@@ -113,7 +112,7 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
     document.body.appendChild(link);
     link.click();
     link.remove();
-    onToast('高解像度シェアカード（PNG）を保存しました。');
+    onToast('カード画像を保存しました。');
   };
 
   const handleNativeShare = async () => {
@@ -168,7 +167,7 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
   return (
     <dialog
       ref={dialogRef}
-      className="share-dialog"
+      className="modal"
       aria-labelledby="share-dialog-title"
       {...({ closedby: 'any' } as Record<string, string>)}
       onClose={() => {
@@ -176,86 +175,50 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
         onClose();
       }}
     >
-      <div className="dialog-inner">
-        <div className="dialog-header">
-          <h1 id="share-dialog-title" className="dialog-title">
-            {mode === 'result' ? 'SNSシェア用 標本カード' : 'ふたりの相性シェアカード'}
-          </h1>
-          <button
-            type="button"
-            className="btn-ghost"
-            onClick={() => dialogRef.current?.close()}
-            aria-label="モーダルを閉じる"
-            style={{ padding: '6px 10px' }}
-          >
-            <X size={20} aria-hidden="true" />
-          </button>
-        </div>
+      <div className="modal-body">
+        <h1 id="share-dialog-title" className="modal-title">
+          {mode === 'result' ? '標本カード' : 'ふたりの相性カード'}
+        </h1>
 
         {mode === 'result' && (
-          <div style={{ display: 'flex', justifyContent: 'center', marginTop: 16 }}>
-            <div className="format-tabs" role="tablist" aria-label="カード比率の切替">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={format === 'post'}
-                className={`format-tab ${format === 'post' ? 'is-active' : ''}`}
-                onClick={() => setFormat('post')}
-              >
-                SNSカード（4:5）
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={format === 'story'}
-                className={`format-tab ${format === 'story' ? 'is-active' : ''}`}
-                onClick={() => setFormat('story')}
-              >
-                ストーリー縦長（9:16）
-              </button>
-            </div>
+          <div className="seg-row small" role="group" aria-label="カードの比率" style={{ marginBottom: 12 }}>
+            <button type="button" aria-pressed={format === 'post'} onClick={() => setFormat('post')}>
+              投稿用 4:5
+            </button>
+            <button type="button" aria-pressed={format === 'story'} onClick={() => setFormat('story')}>
+              ストーリー 9:16
+            </button>
           </div>
         )}
 
-        <div className="card-preview-stage">
+        <div className="modal-preview">
           {isRendering || !dataUrl ? (
-            <p style={{ color: 'var(--ink-secondary)', margin: 0 }}>高精細カードを仕立てています…</p>
+            <p className="modal-note">カードを仕立てています…</p>
           ) : (
-            <img
-              src={dataUrl}
-              alt="生成されたSNSシェア用ボタニカル標本カード"
-              className="card-preview-img"
-            />
+            <img src={dataUrl} alt="保存用の結果カード" />
           )}
         </div>
+        <p className="modal-note">スマートフォンは画像を長押しで保存できます</p>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'center' }}>
-          <button
-            type="button"
-            className="btn-primary"
-            disabled={!dataUrl || isRendering}
-            onClick={handleDownload}
-            autoFocus
-          >
-            <Download size={17} aria-hidden="true" />
-            <span>画像を保存（PNG）</span>
+        <div className="modal-actions">
+          <button type="button" className="btn btn-primary btn-sm" disabled={!dataUrl || isRendering} onClick={handleDownload}>
+            画像を保存
           </button>
-
-          <button
-            type="button"
-            className="btn-gold"
-            disabled={!dataUrl || isRendering}
-            onClick={handleNativeShare}
-          >
-            <Share2 size={17} aria-hidden="true" />
-            <span>SNSでシェア</span>
+          <button type="button" className="btn btn-ghost btn-sm" disabled={!dataUrl || isRendering} onClick={handleNativeShare}>
+            シェアする
           </button>
-
-          <button type="button" className="btn-secondary" onClick={handleCopyUrl}>
-            <Copy size={16} aria-hidden="true" />
-            <span>結果URLをコピー</span>
+          <button type="button" className="btn btn-ghost btn-sm" onClick={handleCopyUrl}>
+            URLをコピー
           </button>
         </div>
+        <button
+          type="button"
+          className="intro-last"
+          style={{ marginTop: 14 }}
+          onClick={() => dialogRef.current?.close()}
+        >
+          閉じる
+        </button>
       </div>
     </dialog>
   );

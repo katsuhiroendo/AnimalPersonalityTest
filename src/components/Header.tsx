@@ -1,78 +1,76 @@
 import React from 'react';
-import { BookOpen, Compass, HeartHandshake, Sparkles } from 'lucide-react';
 import type { AppView } from '../types/personality';
 
 interface HeaderProps {
   currentView: AppView;
   hasResult: boolean;
+  /** 0..4 chapter index while answering, otherwise null */
+  chapterIndex: number | null;
+  chapterCount: number;
   onNavigate: (view: AppView) => void;
 }
 
-export const Header: React.FC<HeaderProps> = ({ currentView, hasResult, onNavigate }) => {
+export const Header: React.FC<HeaderProps> = ({
+  currentView,
+  hasResult,
+  chapterIndex,
+  chapterCount,
+  onNavigate,
+}) => {
+  const current = (view: AppView) => (currentView === view ? 'page' : undefined);
   return (
-    <header className="site-header">
+    <header className="topbar">
       <a href="#main-content" className="skip-link visually-hidden">
         メインコンテンツへスキップ
       </a>
-      <div className="site-header-inner">
+      <button
+        type="button"
+        className="logo"
+        onClick={() => onNavigate('landing')}
+        aria-label="はじめに戻る"
+      >
+        森の標本室
+      </button>
+
+      <div className={`progress ${chapterIndex !== null ? 'show' : ''}`} aria-hidden="true">
+        {Array.from({ length: chapterCount }, (_, i) => (
+          <i
+            key={i}
+            className={
+              chapterIndex === null ? '' : i < chapterIndex ? 'done' : i === chapterIndex ? 'now' : ''
+            }
+          />
+        ))}
+      </div>
+
+      <nav className="top-tools" aria-label="メイン">
+        {hasResult && (
+          <button
+            type="button"
+            className="pill-toggle"
+            aria-current={current('result')}
+            onClick={() => onNavigate('result')}
+          >
+            結果
+          </button>
+        )}
         <button
           type="button"
-          className="brand-button"
-          onClick={() => onNavigate('landing')}
-          aria-label="森の標本室 ANIMA FLORA トップページへ戻る"
+          className="pill-toggle"
+          aria-current={current('compatibility')}
+          onClick={() => onNavigate('compatibility')}
         >
-          <span className="brand-mark" aria-hidden="true">
-            <Compass size={18} strokeWidth={1.8} />
-          </span>
-          <span>
-            <span className="brand-text-en" lang="en">
-              ANIMA FLORA
-            </span>
-            <span className="brand-text-jp">森の標本室</span>
-          </span>
+          相性
         </button>
-
-        <nav className="header-nav" aria-label="メイン">
-          <button
-            type="button"
-            className={`nav-pill ${currentView === 'quiz' || currentView === 'analyzing' ? 'is-active' : ''}`}
-            onClick={() => onNavigate('quiz')}
-          >
-            <Sparkles size={16} aria-hidden="true" />
-            <span>診断</span>
-            <span className="nav-label-full">をうける</span>
-          </button>
-
-          {hasResult && (
-            <button
-              type="button"
-              className={`nav-pill ${currentView === 'result' ? 'is-active' : ''}`}
-              onClick={() => onNavigate('result')}
-            >
-              <span>結果</span>
-            </button>
-          )}
-
-          <button
-            type="button"
-            className={`nav-pill ${currentView === 'compatibility' ? 'is-active' : ''}`}
-            onClick={() => onNavigate('compatibility')}
-          >
-            <HeartHandshake size={16} aria-hidden="true" />
-            <span>相性</span>
-            <span className="nav-label-full">診断</span>
-          </button>
-
-          <button
-            type="button"
-            className={`nav-pill ${currentView === 'encyclopedia' ? 'is-active' : ''}`}
-            onClick={() => onNavigate('encyclopedia')}
-          >
-            <BookOpen size={16} aria-hidden="true" />
-            <span>図鑑</span>
-          </button>
-        </nav>
-      </div>
+        <button
+          type="button"
+          className="pill-toggle"
+          aria-current={current('encyclopedia')}
+          onClick={() => onNavigate('encyclopedia')}
+        >
+          図鑑
+        </button>
+      </nav>
     </header>
   );
 };
