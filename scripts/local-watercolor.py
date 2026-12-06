@@ -32,11 +32,17 @@ STYLE = (
 # Species the generic subject prompt got wrong: spell out the features that make them recognisable.
 OVERRIDES = {
     "serow": "Japanese serow, stocky dark grey goat-antelope with short black backward-pointing horns, pale throat mane",
-    "flying-squirrel": "Japanese dwarf flying squirrel gliding with gliding membrane stretched between front and back legs, huge black eyes, flat fluffy tail",
+    "flying-squirrel": (
+        "Japanese dwarf flying squirrel mid-glide, all four legs spread wide, a furry skin membrane stretched "
+        "like a square cape from wrists to ankles, huge round black eyes, flat fluffy tail, small and round"
+    ),
     "albatross": "Laysan albatross seabird with very long narrow wings, white head and body, dark grey back, hooked pale pink bill",
     "manta-ray": "giant manta ray swimming, wide diamond-shaped wings, two cephalic fins curling in front of the mouth, dark back pale belly",
     "arctic-fox": "white arctic fox with pure snow-white thick fur, small round ears, bushy white tail curled around it",
-    "malayan-tapir": "Malayan tapir, black front half and black legs with a white saddle across its back, short flexible trunk-like snout",
+    "malayan-tapir": (
+        "Malayan tapir standing in side view, two-tone body: black head, black shoulders and black legs, "
+        "the middle of the body and rump bright white like a white blanket draped over it, short drooping snout"
+    ),
     "fruit-bat": "fruit bat flying fox hanging upside down from a branch, leathery dark brown wings wrapped around, fox-like face",
     "axolotl": "pink axolotl salamander underwater, three feathery pink external gills on each side of its head, smiling wide mouth, long tail, four small legs",
 }
