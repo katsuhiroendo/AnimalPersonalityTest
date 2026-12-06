@@ -82,7 +82,9 @@ em { font-style: normal; background: linear-gradient(transparent 62%, rgba(201, 
   .logo { font-size: 15px; letter-spacing: .1em; }
   .progress { gap: 5px !important; }
   .progress i { width: 8px; height: 8px; }
+  .pill-toggle .pill-label { display: none; }
 }
+.pill-toggle.sound-off .pill-icon { text-decoration: line-through; opacity: .6; }
 
 /* ---------- 画面切替 ---------- */
 main { position: relative; z-index: 1; outline: none; }

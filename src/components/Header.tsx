@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { sound } from '../lib/sound';
 import type { AppView } from '../types/personality';
 
 interface HeaderProps {
@@ -18,6 +19,8 @@ export const Header: React.FC<HeaderProps> = ({
   onNavigate,
 }) => {
   const current = (view: AppView) => (currentView === view ? 'page' : undefined);
+  const [soundOn, setSoundOn] = useState(sound.enabled);
+  useEffect(() => sound.subscribe(setSoundOn), []);
   return (
     <header className="topbar">
       <a href="#main-content" className="skip-link visually-hidden">
@@ -44,6 +47,16 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
 
       <nav className="top-tools" aria-label="メイン">
+        <button
+          type="button"
+          className={`pill-toggle ${soundOn ? '' : 'sound-off'}`}
+          aria-pressed={soundOn}
+          aria-label="BGMと効果音を切り替え"
+          onClick={() => sound.setEnabled(!soundOn)}
+        >
+          <span className="pill-icon" aria-hidden="true">♪</span>
+          <span className="pill-label">{soundOn ? ' 音あり' : ' 音なし'}</span>
+        </button>
         {hasResult && (
           <button
             type="button"

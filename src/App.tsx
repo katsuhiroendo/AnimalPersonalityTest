@@ -15,6 +15,7 @@ import { ANIMAL_BY_ID, isValidAnimalId } from './data/animals';
 import { QUESTIONS } from './data/questions';
 import { getTopCompatibleAnimals } from './engine/compatibility';
 import { addHistory, loadHistory, removeHistory, type HistoryEntry } from './engine/history';
+import { sound, trackForView } from './lib/sound';
 import {
   buildResultFromAnimalId,
   decodeVectorParam,
@@ -241,6 +242,21 @@ export const App: React.FC = () => {
     [tintAnimal],
   );
 
+  // BGM follows the screen; audio unlocks on the first user gesture (browser autoplay rules).
+  useEffect(() => {
+    sound.playTrack(trackForView(view));
+    if (view === 'analyzing') sound.shimmer();
+  }, [view]);
+  useEffect(() => {
+    const unlock = () => sound.unlock();
+    window.addEventListener('pointerdown', unlock);
+    window.addEventListener('keydown', unlock);
+    return () => {
+      window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('keydown', unlock);
+    };
+  }, []);
+
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
   const go = (next: AppView) => {
     setView(next);
@@ -280,6 +296,7 @@ export const App: React.FC = () => {
   }, []);
 
   const handleSelectAnswer = (questionId: number, value: AnswerValue) => {
+    sound.answer(value);
     setAnswers((prev) => {
       const next = { ...prev, [questionId]: value };
       try {
@@ -326,6 +343,7 @@ export const App: React.FC = () => {
       // ignore
     }
 
+    sound.reveal();
     if (invitedBy) {
       setCompatPair([pendingResult.animal.id, invitedBy]);
       setInvitedBy(null);
@@ -484,7 +502,11 @@ export const App: React.FC = () => {
         )}
       </main>
 
-      <p className="credit">森の標本室 ANIMA FLORA ― 登録不要・診断はすべてこの端末の中で行われます</p>
+      <p className="credit">
+        森の標本室 ANIMA FLORA ― 登録不要・診断はすべてこの端末の中で行われます
+        <br />
+        BGM：「こもれびの手紙」「謎解きをしよう」「あの日の風景」 BGMer
+      </p>
 
       <ShareCardModal
         open={shareModalOpen}
