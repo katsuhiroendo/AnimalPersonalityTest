@@ -77,7 +77,7 @@ export interface AnimalProfile {
 
 export interface AxisScore {
   axis: AxisId;
-  /** Score from 5 to 95 */
+  /** Percentile from 1 to 99 */
   score: number;
   dominantLabel: string;
   dominantPoetic: string;
@@ -90,12 +90,16 @@ export interface MatchedSpecimen {
   distance: number;
 }
 
+/** How clearly the primary animal stands out from the runner-up */
+export type Certainty = 'clear' | 'leaning' | 'close';
+
 export interface DiagnosisResult {
   animal: AnimalProfile;
   matchPercent: number;
   closeMatches: [MatchedSpecimen, MatchedSpecimen];
   vector: BigFiveVector;
   axes: Record<AxisId, AxisScore>;
+  certainty?: Certainty;
   completedAt?: string;
   /** Optional nickname entered before the quiz */
   nickname?: string;

@@ -8,6 +8,8 @@ export interface HistoryEntry {
   animalId: AnimalId;
   /** Encoded 5D vector (`O-C-E-A-N`) */
   vector: string;
+  /** Scale version of `vector` (missing = legacy v2 raw scores) */
+  scale?: string;
   matchPercent: number;
   nickname?: string;
 }

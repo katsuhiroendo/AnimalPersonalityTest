@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "generate:art": "node scripts/generate-animal-art.mjs"
+    "generate:art": "node scripts/generate-animal-art.mjs",
+    "evaluate": "vite-node scripts/evaluate-accuracy.ts"
   },
   "dependencies": {
     "lucide-react": "^0.511.0",

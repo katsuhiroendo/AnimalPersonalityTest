@@ -2,8 +2,15 @@ import React, { useMemo } from 'react';
 import { REALMS } from '../data/animals';
 import { AXIS_METADATA, AXIS_ORDER } from '../data/questions';
 import { getTopCompatibleAnimals } from '../engine/compatibility';
+import { animalPercentileVector } from '../engine/scoring';
 import { qr } from '../lib/qr';
-import type { AnimalId, DiagnosisResult } from '../types/personality';
+import type { AnimalId, Certainty, DiagnosisResult } from '../types/personality';
+
+const CERTAINTY_LABEL: Record<Certainty, string> = {
+  clear: 'はっきり',
+  leaning: 'おおむね',
+  close: '僅差',
+};
 import { BigFiveRadarChart, useReveal } from './BotanicalOrnaments';
 
 interface ResultViewProps {
@@ -38,7 +45,7 @@ export const ResultView: React.FC<ResultViewProps> = ({
   onOpenEncyclopedia,
   onRetakeQuiz,
 }) => {
-  const { animal, axes, vector, matchPercent, closeMatches, nickname } = result;
+  const { animal, axes, vector, matchPercent, closeMatches, nickname, certainty } = result;
   const realm = REALMS[animal.realm];
   const topCompanions = useMemo(() => getTopCompatibleAnimals(animal, 3), [animal]);
   const ref = useReveal<HTMLDivElement>([animal.id, isFromQuiz]);
@@ -77,6 +84,11 @@ export const ResultView: React.FC<ResultViewProps> = ({
                 共鳴度 <b>{matchPercent}%</b>
               </span>
             )}
+            {isFromQuiz && certainty && (
+              <span className="badge" title="第2候補とのちがいの大きさ">
+                確かさ <b>{CERTAINTY_LABEL[certainty]}</b>
+              </span>
+            )}
             <span className="badge">{realm.name}</span>
             <span className="badge">草花：{animal.botanicalPair}</span>
           </div>
@@ -103,7 +115,7 @@ export const ResultView: React.FC<ResultViewProps> = ({
           <Label no="02" title="五つの気質" id="sec-axes" />
           <div className="two-col">
             <div>
-              <BigFiveRadarChart vector={vector} compareVector={isFromQuiz ? animal.vector : undefined} />
+              <BigFiveRadarChart vector={vector} compareVector={isFromQuiz ? animalPercentileVector(animal) : undefined} />
               {isFromQuiz && (
                 <p className="disclaimer" style={{ margin: '4px 0 0' }}>
                   点線は「{animal.name}」の気質。かたちが近いほど響き合います。
@@ -130,6 +142,9 @@ export const ResultView: React.FC<ResultViewProps> = ({
               })}
             </div>
           </div>
+          <p className="disclaimer" style={{ margin: '10px 0 0', textAlign: 'left' }}>
+            数字は100人の中でのあなたの位置（50がちょうど真ん中）です。
+          </p>
           <p className="r-advice">
             {AXIS_ORDER.filter((a) => Math.abs(axes[a].score - 50) >= 15)
               .map((a) => `${AXIS_METADATA[a].shortName}は「${axes[a].dominantLabel}」`)
@@ -141,7 +156,11 @@ export const ResultView: React.FC<ResultViewProps> = ({
         {isFromQuiz && (
           <article className="r-card reveal" aria-labelledby="sec-kin">
             <Label no="03" title="あなたに近い標本" id="sec-kin" />
-            <p className="r-text">気質のかたちが次に近かった動物たちです。</p>
+            <p className="r-text">
+              {certainty === 'close'
+                ? '第2候補との差はごくわずかでした。こちらの動物たちも、あなたらしさをよく映しています。'
+                : '気質のかたちが次に近かった動物たちです。'}
+            </p>
             <div className="kin">
               {closeMatches.map((m, i) => (
                 <button key={m.animal.id} type="button" className="kin-item" onClick={() => onSelectSpecimen(m.animal.id)}>

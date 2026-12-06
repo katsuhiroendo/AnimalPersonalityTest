@@ -20,6 +20,7 @@ import {
   decodeVectorParam,
   encodeVectorParam,
   evaluateAnswers,
+  VECTOR_SCALE_VERSION,
 } from './engine/scoring';
 import type {
   AnimalId,
@@ -76,10 +77,11 @@ function readInitialRoute(): InitialRouteState {
   try {
     const raw = window.localStorage.getItem(STORAGE_RESULT_KEY);
     if (raw) {
-      const parsed = JSON.parse(raw) as { animalId?: string; vector?: string; nickname?: string };
+      const parsed = JSON.parse(raw) as { animalId?: string; vector?: string; nickname?: string; scale?: string };
       if (parsed.animalId && isValidAnimalId(parsed.animalId)) {
+        const legacy = parsed.scale !== VECTOR_SCALE_VERSION;
         savedResult = {
-          ...buildResultFromAnimalId(parsed.animalId, decodeVectorParam(parsed.vector ?? null)),
+          ...buildResultFromAnimalId(parsed.animalId, decodeVectorParam(parsed.vector ?? null, legacy)),
           nickname: cleanName(parsed.nickname),
         };
       }
@@ -91,7 +93,7 @@ function readInitialRoute(): InitialRouteState {
   const invitedBy = isValidAnimalId(partnerParam) ? partnerParam : null;
 
   if (viewParam === 'result' && isValidAnimalId(animalParam)) {
-    const vec = decodeVectorParam(vectorParam);
+    const vec = decodeVectorParam(vectorParam, params.get('s') !== VECTOR_SCALE_VERSION);
     const res: DiagnosisResult = {
       ...buildResultFromAnimalId(animalParam, vec),
       nickname: vec ? cleanName(params.get('n')) : undefined,
@@ -173,6 +175,7 @@ export const App: React.FC = () => {
         url.searchParams.set('animal', res.animal.id);
         if (fromQuiz) {
           url.searchParams.set('v', encodeVectorParam(res.vector));
+          url.searchParams.set('s', VECTOR_SCALE_VERSION);
           if (res.nickname) url.searchParams.set('n', res.nickname);
         }
       }
@@ -303,6 +306,7 @@ export const App: React.FC = () => {
         at: pendingResult.completedAt ?? new Date().toISOString(),
         animalId: pendingResult.animal.id,
         vector: encoded,
+        scale: VECTOR_SCALE_VERSION,
         matchPercent: pendingResult.matchPercent,
         nickname: pendingResult.nickname,
       }),
@@ -310,7 +314,12 @@ export const App: React.FC = () => {
     try {
       window.localStorage.setItem(
         STORAGE_RESULT_KEY,
-        JSON.stringify({ animalId: pendingResult.animal.id, vector: encoded, nickname: pendingResult.nickname }),
+        JSON.stringify({
+          animalId: pendingResult.animal.id,
+          vector: encoded,
+          scale: VECTOR_SCALE_VERSION,
+          nickname: pendingResult.nickname,
+        }),
       );
       window.sessionStorage.removeItem(STORAGE_ANSWERS_KEY);
     } catch {
@@ -345,7 +354,7 @@ export const App: React.FC = () => {
 
   const handleOpenHistoryEntry = (entry: HistoryEntry) => {
     setResult({
-      ...buildResultFromAnimalId(entry.animalId, decodeVectorParam(entry.vector)),
+      ...buildResultFromAnimalId(entry.animalId, decodeVectorParam(entry.vector, entry.scale !== VECTOR_SCALE_VERSION)),
       nickname: entry.nickname,
       completedAt: entry.at,
     });
